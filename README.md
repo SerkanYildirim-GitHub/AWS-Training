@@ -40,7 +40,7 @@ To open hands-on guides for each lab click the lab name within the table.
 
 | Lab Title | Focus | Technical work |
 | --- | --- | --- |
-| Network Access Control Lists | VPC, NACLs, subnet associations | Create and configure subnet-level network ACL rules and explore stateless filtering. |
+| [Network Access Control Lists](Labs/Lab21-Network-ACLs/Network-ACLs.md) | VPC, NACLs, subnet associations | Create and configure subnet-level network ACL rules and explore stateless filtering. |
 | NAT Gateway | NAT gateways, public/private subnets, route tables | Configure routing that allows private-subnet instances to initiate outbound internet connections. |
 | VPC Flow Logs | VPC networking, flow logs, CloudWatch Logs, S3 | Capture and inspect IP traffic metadata for VPC network interfaces. |
 
