@@ -4,7 +4,7 @@
 
 # AWS Training | Cloud Engineering Portfolio
 
-A collection of **hands-on Amazon Web Services labs** documenting infrastructure configuration, cloud networking, identity and access management, Linux administration, command-line operations, troubleshooting, and responsible cleanup.
+A collection of **hands-on Amazon Web Services Activities** documenting infrastructure configuration, cloud networking, identity and access management, Linux administration, command-line operations, troubleshooting, and responsible cleanup.
 
 This repository serves as a technical portfolio of my practical work. Each completed lab explains 
 
