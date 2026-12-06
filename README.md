@@ -13,6 +13,7 @@ This repository serves as a technical portfolio of my practical work. Each compl
 * Why the settings matter. 
 * How I verified the results, and 
 * What I would consider for a production environment. 
+- **Before You Begin:** I highly recommend establishing budget alerts and cost monitoring before starting any hands-on AWS activity. The [AWS Billing, Budgets & Cost Management](Labs/Lab00-AWS-Billing-and-Cost-Management/AWS-Billing-and-Cost-Management-Lab.md) activity provides a step-by-step guide to configuring monthly budgets, spending alerts, automated cost anomaly detection, and monitoring Free Tier usage to help avoid unexpected charges.
 
 The documentation is designed to be useful both as engineering evidence and as a reproducible learning reference.
 
