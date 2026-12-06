@@ -1,145 +1,30 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="600" viewBox="0 0 1800 600" role="img" aria-labelledby="title desc">
-  <title id="title">AWS IAM Lab — Identity and Access Management</title>
-  <desc id="desc">An AWS-inspired navy and orange banner illustrating an IAM user, Developers group, AdministratorAccess policy, AWS service permissions, MFA, AWS CLI authentication with STS, and an EC2 role trust relationship.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#071525"/>
-      <stop offset=".53" stop-color="#0c2239"/>
-      <stop offset="1" stop-color="#13283c"/>
-    </linearGradient>
-    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffd16a"/>
-      <stop offset=".45" stop-color="#ffae28"/>
-      <stop offset="1" stop-color="#ff8400"/>
-    </linearGradient>
-    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#103351"/>
-      <stop offset="1" stop-color="#102438"/>
-    </linearGradient>
-    <linearGradient id="mainCard" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#183a57"/>
-      <stop offset="1" stop-color="#10253c"/>
-    </linearGradient>
-    <linearGradient id="titleGlow" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffad22" stop-opacity=".16"/>
-      <stop offset="1" stop-color="#ffad22" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#63b9f0" stroke-opacity=".075" stroke-width="1"/>
-    </pattern>
-    <filter id="shadow" x="-25%" y="-30%" width="150%" height="170%">
-      <feDropShadow dx="0" dy="9" stdDeviation="12" flood-color="#000812" flood-opacity=".42"/>
-    </filter>
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="11"/>
-    </filter>
-    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M1 1 L11 6 L1 11" fill="none" stroke="#ffad2c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <clipPath id="clip"><rect width="1800" height="600" rx="16"/></clipPath>
-  </defs>
-  <g clip-path="url(#clip)">
-    <rect width="1800" height="600" fill="url(#bg)"/>
-    <rect width="1800" height="600" fill="url(#grid)"/>
-    <circle cx="1580" cy="-90" r="440" fill="#205e93" opacity=".14"/>
-    <circle cx="-95" cy="630" r="510" fill="#ff9900" opacity=".06"/>
-    <rect x="0" y="0" width="1800" height="6" fill="url(#orange)"/>
-    <g fill="none" stroke="#3c8dbe" stroke-width="2" opacity=".23">
-      <path d="M1400 75 h95 l26 -26 h104 l19 -19 h95"/><circle cx="1400" cy="75" r="5" fill="#4ea1cf"/>
-      <path d="M1440 113 h165 l28 -29 h167"/><circle cx="1440" cy="113" r="5" fill="#4ea1cf"/>
-      <path d="M120 564 h90 l23 -23 h180"/><circle cx="120" cy="564" r="4" fill="#4ea1cf"/>
-      <path d="M1680 535 h-105 l-23 23 h-135"/><circle cx="1680" cy="535" r="4" fill="#4ea1cf"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="320" viewBox="0 0 1440 320" role="img" aria-label="AWS Identity &amp; Access Management — by SRKN"><title>AWS Identity &amp; Access Management</title><desc>Identity, permissions and authentication. Official AWS architecture icons: IAM, STS, EC2, CLI.</desc><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#141E2C"/><stop offset="1" stop-color="#25364B"/></linearGradient><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#9DB1C7" opacity=".14"/></pattern><clipPath id="clip"><rect width="1440" height="320" rx="12"/></clipPath></defs><g clip-path="url(#clip)" font-family="Arial, DejaVu Sans, sans-serif"><rect width="1440" height="320" fill="url(#bg)"/><rect width="8" height="320" fill="#DD344C"/><rect x="900" width="540" height="320" fill="url(#grid)"/><path d="M920 0L840 320M1130 0L1050 320M1360 0L1280 320" stroke="#B5C7D9" opacity=".045" fill="none" stroke-width="2"/><text x="44" y="46" font-size="16" font-weight="700" fill="#FF9900" letter-spacing="2">AWS TRAINING  |  CLOUD ENGINEERING PORTFOLIO</text><text x="42" y="125" font-size="42" font-weight="700" fill="#F3F6FA">AWS Identity &amp; Access Management</text><text x="44" y="169" font-size="28" fill="#C9D4E0">Identity, permissions and authentication</text><rect x="44" y="195" width="66" height="4" rx="2" fill="#DD344C"/><text x="44" y="232" font-size="16" font-weight="600" fill="#A9B8C9" letter-spacing="1.4">USERS  /  GROUPS  /  POLICIES  /  ROLES  /  MFA</text><path d="M44 266H1396" stroke="#B5C7D9" opacity=".16"/><g><title>IAM</title><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 80 80" version="1.1" x="942.0" y="79.0">
+    <title>Icon-Architecture/64/Arch_AWS-Identity-and-Access-Management_64</title>
+    <g id="aws0-2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="aws0-3" fill="#DD344C">
+            <rect id="aws0-4" x="0" y="0" width="80" height="80"/>
+        </g>
+        <path d="M14,59 L66,59 L66,21 L14,21 L14,59 Z M68,20 L68,60 C68,60.552 67.553,61 67,61 L13,61 C12.447,61 12,60.552 12,60 L12,20 C12,19.448 12.447,19 13,19 L67,19 C67.553,19 68,19.448 68,20 L68,20 Z M44,48 L59,48 L59,46 L44,46 L44,48 Z M57,42 L62,42 L62,40 L57,40 L57,42 Z M44,42 L52,42 L52,40 L44,40 L44,42 Z M29,46 C29,45.449 28.552,45 28,45 C27.448,45 27,45.449 27,46 C27,46.551 27.448,47 28,47 C28.552,47 29,46.551 29,46 L29,46 Z M31,46 C31,47.302 30.161,48.401 29,48.816 L29,51 L27,51 L27,48.815 C25.839,48.401 25,47.302 25,46 C25,44.346 26.346,43 28,43 C29.654,43 31,44.346 31,46 L31,46 Z M19,53.993 L36.994,54 L36.996,50 L33,50 L33,48 L36.996,48 L36.998,45 L33,45 L33,43 L36.999,43 L37,40.007 L19.006,40 L19,53.993 Z M22,38.001 L34,38.006 L34,31 C34.001,28.697 31.197,26.677 28,26.675 L27.996,26.675 C24.804,26.675 22.004,28.696 22.002,31 L22,38.001 Z M17,54.992 L17.006,39 C17.006,38.734 17.111,38.48 17.299,38.292 C17.486,38.105 17.741,38 18.006,38 L20,38.001 L20.002,31 C20.004,27.512 23.59,24.675 27.996,24.675 L28,24.675 C32.412,24.677 36.001,27.515 36,31 L36,38.007 L38,38.008 C38.553,38.008 39,38.456 39,39.008 L38.994,55 C38.994,55.266 38.889,55.52 38.701,55.708 C38.514,55.895 38.259,56 37.994,56 L18,55.992 C17.447,55.992 17,55.544 17,54.992 L17,54.992 Z M60,36 L62,36 L62,34 L60,34 L60,36 Z M44,36 L55,36 L55,34 L44,34 L44,36 Z" id="aws0-5" fill="#FFFFFF"/>
     </g>
-
-    <!-- Header -->
-    <rect x="74" y="37" width="278" height="38" rx="19" fill="#ff9900" fill-opacity=".12" stroke="#ffad30" stroke-opacity=".65"/>
-    <circle cx="97" cy="56" r="6" fill="#ffad25"/>
-    <text x="114" y="62" fill="#fcdba3" font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="2" font-weight="700">AWS TRAINING · LAB 03</text>
-    <rect x="72" y="99" width="1010" height="125" rx="18" fill="url(#titleGlow)"/>
-    <text x="78" y="171" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="75" font-weight="800" letter-spacing="-2">Identity &amp; Access</text>
-    <text x="78" y="229" fill="url(#orange)" font-family="Arial, Helvetica, sans-serif" font-size="59" font-weight="800" letter-spacing="-1.3">Management</text>
-    <text x="1080" y="157" fill="#b8d4e9" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="600">AWS IAM</text>
-    <path d="M1080 171 h650" stroke="#6eaacc" opacity=".45"/>
-    <text x="1080" y="204" fill="#e6eff8" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing=".4">USERS  ·  GROUPS  ·  POLICIES  ·  ROLES  ·  MFA</text>
-
-    <!-- horizontal arrow / badge sections -->
-    <path d="M350 349 H460" fill="none" stroke="#ffae2b" stroke-width="3.5" marker-end="url(#arrow)"/>
-    <path d="M772 349 H880" fill="none" stroke="#ffae2b" stroke-width="3.5" marker-end="url(#arrow)"/>
-    <path d="M1200 349 H1302" fill="none" stroke="#ffae2b" stroke-width="3.5" marker-end="url(#arrow)"/>
-    <g fill="#ffc76c" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" letter-spacing=".6">
-      <text x="405" y="329">MEMBERSHIP</text><text x="826" y="329">INHERITS</text><text x="1251" y="329">AUTHORIZES</text>
+</svg><text x="1006.0" y="235" text-anchor="middle" font-size="17" font-weight="600" fill="#DDE6EF">IAM</text></g><g><title>STS</title><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="84" height="84" viewBox="0 0 48 48" version="1.1" x="1092.0" y="101.0">
+    <title>Icon-Resource/Security-Identity-and-Compliance/Res_AWS-Identity-Access-Management_AWS-STS_48</title>
+    <g id="aws1-2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M4,36.251 L44,36.251 L44,12 L4,12 L4,36.251 Z M45,10 L3,10 C2.448,10 2,10.447 2,11 L2,37.251 C2,37.804 2.448,38.251 3,38.251 L45,38.251 C45.553,38.251 46,37.804 46,37.251 L46,11 C46,10.447 45.553,10 45,10 L45,10 Z M12.169,22.481 C13.091,22.481 13.841,23.231 13.841,24.153 C13.841,25.075 13.091,25.825 12.169,25.825 C11.247,25.825 10.497,25.075 10.497,24.153 C10.497,23.231 11.247,22.481 12.169,22.481 L12.169,22.481 Z M12.169,27.825 C14.194,27.825 15.841,26.178 15.841,24.153 C15.841,22.129 14.194,20.481 12.169,20.481 C10.145,20.481 8.497,22.129 8.497,24.153 C8.497,26.178 10.145,27.825 12.169,27.825 L12.169,27.825 Z M14.841,16.375 C18.245,16.375 21.221,18.549 22.246,21.783 C22.378,22.199 22.764,22.481 23.2,22.481 L25.909,22.481 C26.174,22.481 26.428,22.376 26.616,22.189 L28.199,20.606 L29.782,22.189 C29.969,22.376 30.223,22.481 30.489,22.481 L32.015,22.481 C32.281,22.481 32.534,22.376 32.722,22.189 L34.305,20.606 L35.888,22.189 C36.076,22.376 36.329,22.481 36.595,22.481 L38.509,22.481 L40.534,24.254 L39.189,25.825 L23.2,25.825 C22.764,25.825 22.378,26.107 22.246,26.523 C21.221,29.758 18.245,31.932 14.841,31.932 C10.552,31.932 7.063,28.442 7.063,24.153 C7.063,19.864 10.552,16.375 14.841,16.375 L14.841,16.375 Z M14.841,33.932 C18.872,33.932 22.425,31.507 23.903,27.825 L39.649,27.825 C39.941,27.825 40.218,27.697 40.409,27.476 L42.698,24.804 C43.054,24.388 43.009,23.762 42.596,23.4 L39.543,20.729 C39.362,20.569 39.127,20.481 38.885,20.481 L37.009,20.481 L35.012,18.485 C34.621,18.095 33.989,18.095 33.598,18.485 L31.601,20.481 L30.903,20.481 L28.906,18.485 C28.515,18.095 27.882,18.095 27.492,18.485 L25.494,20.481 L23.903,20.481 C22.425,16.8 18.871,14.375 14.841,14.375 C9.45,14.375 5.063,18.762 5.063,24.153 C5.063,29.545 9.45,33.932 14.841,33.932 L14.841,33.932 Z" id="aws1-3" fill="#DD344C"/>
     </g>
-
-    <!-- USER card -->
-    <g filter="url(#shadow)">
-      <rect x="75" y="274" width="278" height="160" rx="19" fill="url(#mainCard)" stroke="#4086b1" stroke-width="2"/>
-      <rect x="90" y="290" width="81" height="84" rx="15" fill="#ffa21c" fill-opacity=".13" stroke="#ffad2e" stroke-opacity=".6"/>
-      <circle cx="130" cy="315" r="13" fill="none" stroke="#ffb43a" stroke-width="4"/>
-      <path d="M107 355 v-4 q0-21 23-21 q23 0 23 21 v4" fill="none" stroke="#ffb43a" stroke-width="4" stroke-linecap="round"/>
-      <text x="190" y="321" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">IAM User</text>
-      <text x="190" y="351" fill="#ffca83" font-family="Arial, Helvetica, sans-serif" font-size="17">IAM-Lab-User</text>
-      <path d="M92 391 H336" stroke="#568cae" stroke-opacity=".55"/>
-      <text x="95" y="414" fill="#bbd5e5" font-family="Arial, Helvetica, sans-serif" font-size="16">Temporary lab identity</text>
+</svg><text x="1134.0" y="235" text-anchor="middle" font-size="17" font-weight="600" fill="#DDE6EF">STS</text></g><g><title>EC2</title><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="84" height="84" viewBox="0 0 80 80" version="1.1" x="1198.0" y="101.0">
+    <title>Icon-Architecture/64/Arch_Amazon-EC2_64</title>
+    <g id="aws2-2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="aws2-3" fill="#ED7100">
+            <rect id="aws2-4" x="0" y="0" width="80" height="80"/>
+        </g>
+        <path d="M27,53 L52,53 L52,28 L27,28 L27,53 Z M54,28 L58,28 L58,30 L54,30 L54,34 L58,34 L58,36 L54,36 L54,39 L58,39 L58,41 L54,41 L54,45 L58,45 L58,47 L54,47 L54,51 L58,51 L58,53 L54,53 L54,53.136 C54,54.164 53.164,55 52.136,55 L52,55 L52,59 L50,59 L50,55 L46,55 L46,59 L44,59 L44,55 L41,55 L41,59 L39,59 L39,55 L35,55 L35,59 L33,59 L33,55 L29,55 L29,59 L27,59 L27,55 L26.864,55 C25.836,55 25,54.164 25,53.136 L25,53 L22,53 L22,51 L25,51 L25,47 L22,47 L22,45 L25,45 L25,41 L22,41 L22,39 L25,39 L25,36 L22,36 L22,34 L25,34 L25,30 L22,30 L22,28 L25,28 L25,27.864 C25,26.836 25.836,26 26.864,26 L27,26 L27,22 L29,22 L29,26 L33,26 L33,22 L35,22 L35,26 L39,26 L39,22 L41,22 L41,26 L44,26 L44,22 L46,22 L46,26 L50,26 L50,22 L52,22 L52,26 L52.136,26 C53.164,26 54,26.836 54,27.864 L54,28 Z M41,65.876 C41,65.944 40.944,66 40.876,66 L14.124,66 C14.056,66 14,65.944 14,65.876 L14,39.124 C14,39.056 14.056,39 14.124,39 L20,39 L20,37 L14.124,37 C12.953,37 12,37.953 12,39.124 L12,65.876 C12,67.047 12.953,68 14.124,68 L40.876,68 C42.047,68 43,67.047 43,65.876 L43,61 L41,61 L41,65.876 Z M68,14.124 L68,40.876 C68,42.047 67.047,43 65.876,43 L60,43 L60,41 L65.876,41 C65.944,41 66,40.944 66,40.876 L66,14.124 C66,14.056 65.944,14 65.876,14 L39.124,14 C39.056,14 39,14.056 39,14.124 L39,20 L37,20 L37,14.124 C37,12.953 37.953,12 39.124,12 L65.876,12 C67.047,12 68,12.953 68,14.124 L68,14.124 Z" id="aws2-5" fill="#FFFFFF"/>
     </g>
-
-    <!-- GROUP card -->
-    <g filter="url(#shadow)">
-      <rect x="470" y="274" width="304" height="160" rx="19" fill="url(#mainCard)" stroke="#4086b1" stroke-width="2"/>
-      <rect x="487" y="290" width="80" height="84" rx="15" fill="#3b91cc" fill-opacity=".14" stroke="#67afd5" stroke-opacity=".62"/>
-      <circle cx="526" cy="313" r="10" fill="none" stroke="#9edaf6" stroke-width="3.5"/>
-      <circle cx="508" cy="323" r="7" fill="none" stroke="#9edaf6" stroke-width="3"/>
-      <circle cx="544" cy="323" r="7" fill="none" stroke="#9edaf6" stroke-width="3"/>
-      <path d="M511 355 v-7 q0-12 15-12 q15 0 15 12 v7 M494 355 v-7 q0-12 13-12 M558 355 v-7 q0-12-13-12" fill="none" stroke="#9edaf6" stroke-width="3" stroke-linecap="round"/>
-      <text x="587" y="321" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">IAM Group</text>
-      <text x="587" y="351" fill="#ffd08e" font-family="Arial, Helvetica, sans-serif" font-size="21">Developers</text>
-      <path d="M488 391 H754" stroke="#568cae" stroke-opacity=".55"/>
-      <text x="490" y="414" fill="#bbd5e5" font-family="Arial, Helvetica, sans-serif" font-size="16">Centralized permissions</text>
+</svg><text x="1240.0" y="235" text-anchor="middle" font-size="17" font-weight="600" fill="#DDE6EF">EC2</text></g><g><title>CLI</title><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="84" height="84" viewBox="0 0 80 80" version="1.1" x="1304.0" y="101.0">
+    <title>Icon-Architecture/64/Arch_AWS-Command-Line-Interface_64</title>
+    <g id="aws3-2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="aws3-3" fill="#C925D1">
+            <rect id="aws3-4" x="0" y="0" width="80" height="80"/>
+        </g>
+        <path d="M12,13 L12,67 L46,67 L46,65 L14,65 L14,23 L66,23 L66,65 L59,65 L59,67 L68,67 L68,13 L12,13 Z M14,21 L66,21 L66,15 L14,15 L14,21 Z M25,19 L27.001,19 L27.001,16.999 L25,16.999 L25,19 Z M21,19 L23,19 L23,16.999 L21,16.999 L21,19 Z M17,19 L19,19 L19,16.999 L17,16.999 L17,19 Z M23.326,33.432 L33.406,43.514 L23.326,53.594 L24.74,55.008 L36.234,43.514 L24.74,32.018 L23.326,33.432 Z M38,51 L55,51 L55,49 L38,49 L38,51 Z" id="aws3-5" fill="#FFFFFF"/>
     </g>
-
-    <!-- POLICY card -->
-    <g filter="url(#shadow)">
-      <rect x="886" y="274" width="321" height="160" rx="19" fill="url(#mainCard)" stroke="#ffa83e" stroke-width="2"/>
-      <rect x="904" y="290" width="79" height="84" rx="15" fill="#ff9900" fill-opacity=".13" stroke="#ffad2e" stroke-opacity=".66"/>
-      <path d="M951 304 h-23 v55 h39 v-42 l-12-13 h-4 Z M954 305 v15 h14" fill="none" stroke="#ffba49" stroke-width="3" stroke-linejoin="round"/>
-      <text x="917" y="346" fill="#ffc578" font-family="monospace" font-size="13" font-weight="700">{ }</text>
-      <text x="999" y="321" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">IAM Policy</text>
-      <text x="999" y="350" fill="#ffd08e" font-family="Arial, Helvetica, sans-serif" font-size="18">AdministratorAccess</text>
-      <path d="M904 391 H1187" stroke="#568cae" stroke-opacity=".55"/>
-      <text x="906" y="414" fill="#bbd5e5" font-family="Arial, Helvetica, sans-serif" font-size="16">JSON · Actions · Resources</text>
-    </g>
-
-    <!-- service access card -->
-    <g filter="url(#shadow)">
-      <rect x="1313" y="274" width="409" height="160" rx="19" fill="url(#mainCard)" stroke="#4086b1" stroke-width="2"/>
-      <rect x="1331" y="290" width="81" height="84" rx="15" fill="#3b91cc" fill-opacity=".14" stroke="#67afd5" stroke-opacity=".62"/>
-      <path d="M1355 348 q-9 0-9-9 q0-9 10-9 q1-16 17-16 q14 0 18 13 q11 1 11 12 q0 9-11 9 Z" fill="none" stroke="#9edaf6" stroke-width="3.4"/>
-      <path d="M1369 336 l8 7 l13-15" fill="none" stroke="#ffb33b" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="1430" y="321" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">AWS Services</text>
-      <text x="1430" y="351" fill="#ffd08e" font-family="Arial, Helvetica, sans-serif" font-size="18">Authorized API requests</text>
-      <path d="M1332 391 H1704" stroke="#568cae" stroke-opacity=".55"/>
-      <text x="1335" y="414" fill="#bbd5e5" font-family="Arial, Helvetica, sans-serif" font-size="16">Identity-based authorization</text>
-    </g>
-
-    <!-- lower capabilities -->
-    <g font-family="Arial, Helvetica, sans-serif" filter="url(#shadow)">
-      <rect x="75" y="462" width="512" height="91" rx="15" fill="url(#blue)" stroke="#3c7296" stroke-width="1.4"/>
-      <rect x="92" y="482" width="57" height="51" rx="12" fill="#ff9900" fill-opacity=".13" stroke="#ffad2e" stroke-opacity=".55"/>
-      <path d="M112 504 l8-8 l8 8 v13 h-16 Z M124 500 l11 0 v17 h-11" fill="none" stroke="#ffb744" stroke-width="2.5" stroke-linejoin="round"/>
-      <text x="165" y="498" fill="#ffffff" font-size="19" font-weight="700">Console Authentication</text>
-      <text x="165" y="527" fill="#b8d8ec" font-size="17">Password + MFA authenticator</text>
-      <rect x="613" y="462" width="512" height="91" rx="15" fill="url(#blue)" stroke="#3c7296" stroke-width="1.4"/>
-      <rect x="631" y="482" width="57" height="51" rx="12" fill="#ff9900" fill-opacity=".13" stroke="#ffad2e" stroke-opacity=".55"/>
-      <path d="M643 494 l10 10 l-10 10 M661 514 h13" fill="none" stroke="#ffb744" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="705" y="498" fill="#ffffff" font-size="19" font-weight="700">Programmatic Access</text>
-      <text x="705" y="527" fill="#b8d8ec" font-size="17">AWS CLI profile + STS verification</text>
-      <rect x="1150" y="462" width="572" height="91" rx="15" fill="url(#blue)" stroke="#3c7296" stroke-width="1.4"/>
-      <rect x="1168" y="482" width="57" height="51" rx="12" fill="#ff9900" fill-opacity=".13" stroke="#ffad2e" stroke-opacity=".55"/>
-      <circle cx="1195" cy="501" r="8" fill="none" stroke="#ffb744" stroke-width="3"/>
-      <path d="M1195 509 v13 m0-6 h11 m-7 0 v5" stroke="#ffb744" stroke-width="3" stroke-linecap="round"/>
-      <text x="1244" y="498" fill="#ffffff" font-size="19" font-weight="700">IAM Role Trust</text>
-      <text x="1244" y="527" fill="#b8d8ec" font-size="17">Amazon EC2 · sts:AssumeRole</text>
-    </g>
-    <rect x="0" y="587" width="1800" height="13" fill="#ff9900" opacity=".9"/>
-  </g>
-</svg>
+</svg><text x="1346.0" y="235" text-anchor="middle" font-size="17" font-weight="600" fill="#DDE6EF">CLI</text></g><text x="1321" y="299" text-anchor="end" font-size="22" font-weight="600" fill="#F3F6FA">by</text><text x="1396" y="299" text-anchor="end" font-size="22" fill="#FF9900" font-weight="800" letter-spacing="1">SRKN</text></g></svg>

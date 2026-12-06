@@ -1,43 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="360" viewBox="0 0 1600 360" role="img" aria-labelledby="title desc">
-<title id="title">AWS Training Lab 06 — CloudTrail Auditing</title>
-<desc id="desc">A navy and orange training banner showing AWS activity flowing to CloudTrail and S3 audit logs.</desc>
-<defs>
-  <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161F2B"/><stop offset="1" stop-color="#232F3E"/></linearGradient>
-  <linearGradient id="orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF9900"/><stop offset="1" stop-color="#F9B44D"/></linearGradient>
-</defs>
-<rect width="1600" height="360" fill="url(#navy)"/>
-<rect x="0" y="0" width="14" height="360" fill="#FF9900"/>
-<path d="M 14 318 L 1600 318" stroke="#4B5A69" stroke-width="1" opacity=".55"/>
-<rect x="60" y="53" width="188" height="34" rx="17" fill="#FF9900"/>
-<text x="154" y="75" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#182330">HANDS-ON LAB 06</text>
-<text x="60" y="152" font-family="Arial,Helvetica,sans-serif" font-size="57" font-weight="bold" fill="#FFFFFF" letter-spacing="1">AWS CLOUDTRAIL</text>
-<text x="63" y="193" font-family="Arial,Helvetica,sans-serif" font-size="22" fill="#DBE3EC">Audit AWS API activity and IAM actions</text>
-<rect x="63" y="220" width="665" height="3" rx="1.5" fill="url(#orange)"/>
-<text x="63" y="262" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#C8D4E2">MANAGEMENT EVENTS  ·  S3 LOG DELIVERY  ·  EVENT HISTORY</text>
-<text x="63" y="338" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#AEBCCC" letter-spacing="1.7">AWS TRAINING   /   SECURITY &amp; GOVERNANCE</text>
-<!-- Right panel: three simple, well-spaced event path cards -->
-<g transform="translate(838,64)">
- <rect x="0" y="0" width="204" height="218" rx="16" fill="#2F4052" stroke="#718092" stroke-opacity=".5"/>
- <rect x="250" y="0" width="204" height="218" rx="16" fill="#344456" stroke="#FF9900" stroke-width="1.5"/>
- <rect x="500" y="0" width="204" height="218" rx="16" fill="#2F4052" stroke="#718092" stroke-opacity=".5"/>
- <!-- console window icon -->
- <rect x="64" y="45" width="78" height="56" rx="7" fill="none" stroke="#FF9900" stroke-width="4"/>
- <path d="M64 61h78 M79 76l12 8-12 8 M99 92h17" fill="none" stroke="#FF9900" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
- <!-- audit paper icon -->
- <path d="M320 46h57l17 17v53h-74z" fill="none" stroke="#FF9900" stroke-width="4" stroke-linejoin="round"/>
- <path d="M377 46v18h17 M333 79h47 M333 92h40 M333 104h26" fill="none" stroke="#FF9900" stroke-width="3" stroke-linecap="round"/>
- <!-- S3 bucket original icon -->
- <ellipse cx="600" cy="53" rx="41" ry="13" fill="none" stroke="#FF9900" stroke-width="4"/>
- <path d="M559 53v54c0 18 82 18 82 0V53" fill="none" stroke="#FF9900" stroke-width="4"/>
- <path d="M559 82c0 18 82 18 82 0" fill="none" stroke="#FF9900" stroke-width="3"/>
- <path d="M215 89h23m-7-6 7 6-7 6 M465 89h23m-7-6 7 6-7 6" stroke="#FF9900" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
- <g text-anchor="middle" font-family="Arial,Helvetica,sans-serif">
-  <text x="102" y="151" font-size="22" fill="#FFFFFF" font-weight="bold">AWS ACTION</text>
-  <text x="102" y="179" font-size="15" fill="#C7D3E0">Console / API</text>
-  <text x="352" y="151" font-size="22" fill="#FFFFFF" font-weight="bold">CLOUDTRAIL</text>
-  <text x="352" y="179" font-size="15" fill="#C7D3E0">Audit event</text>
-  <text x="602" y="151" font-size="22" fill="#FFFFFF" font-weight="bold">AMAZON S3</text>
-  <text x="602" y="179" font-size="15" fill="#C7D3E0">JSON log files</text>
- </g>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="320" viewBox="0 0 1440 320" role="img" aria-label="AWS CloudTrail — by SRKN"><title>AWS CloudTrail</title><desc>Auditing account activity and API events. Official AWS architecture icons: CloudTrail, S3, IAM.</desc><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#141E2C"/><stop offset="1" stop-color="#25364B"/></linearGradient><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#9DB1C7" opacity=".14"/></pattern><clipPath id="clip"><rect width="1440" height="320" rx="12"/></clipPath></defs><g clip-path="url(#clip)" font-family="Arial, DejaVu Sans, sans-serif"><rect width="1440" height="320" fill="url(#bg)"/><rect width="8" height="320" fill="#E7157B"/><rect x="900" width="540" height="320" fill="url(#grid)"/><path d="M920 0L840 320M1130 0L1050 320M1360 0L1280 320" stroke="#B5C7D9" opacity=".045" fill="none" stroke-width="2"/><text x="44" y="46" font-size="16" font-weight="700" fill="#FF9900" letter-spacing="2">AWS TRAINING  |  CLOUD ENGINEERING PORTFOLIO</text><text x="42" y="125" font-size="53" font-weight="700" fill="#F3F6FA">AWS CloudTrail</text><text x="44" y="169" font-size="28" fill="#C9D4E0">Auditing account activity and API events</text><rect x="44" y="195" width="66" height="4" rx="2" fill="#E7157B"/><text x="44" y="232" font-size="16" font-weight="600" fill="#A9B8C9" letter-spacing="1.4">MANAGEMENT EVENTS  /  S3 LOG DELIVERY  /  EVENT HISTORY</text><path d="M44 266H1396" stroke="#B5C7D9" opacity=".16"/><g><title>CloudTrail</title><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 80 80" version="1.1" x="995.0" y="79.0">
+    <title>Icon-Architecture/64/Arch_AWS-CloudTrail_64</title>
+    <g id="aws0-2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="aws0-3" fill="#E7157B">
+            <rect id="aws0-4" x="0" y="0" width="80" height="80"/>
+        </g>
+        <path d="M25,52.996052 L29,52.996052 L29,50.994078 L25,50.994078 L25,52.996052 Z M59.971,38.1634268 C59.746,35.1264322 58.261,32.8902273 55.902,32.1004485 C54.003,31.4668238 51.911,31.914265 50.318,33.2125451 C49.352,31.3076668 47.9,29.4418271 46.702,28.2596615 C42.406,24.0194805 37.668,22.9384146 32.616,25.0454922 C28.106,26.9223428 24,33.0874217 24,37.9812471 L24,38.1714347 C21.293,39.0863368 19.109,41.0742969 18.074,43.608796 L19.926,44.3655422 C21.245,41.1353571 24.332,40.1223583 25.247,39.8891283 C25.69,39.7760168 26,39.376623 26,38.9191719 L26,37.9812471 C26,33.9362587 29.657,28.444844 33.385,26.8933142 C37.68,25.1025485 41.578,26.0114447 45.298,29.6850669 C46.88,31.2456057 48.427,33.5608886 49.06,35.3176207 C49.184,35.6639622 49.488,35.913208 49.852,35.9682623 C50.212,36.0233166 50.577,35.8741695 50.799,35.5798793 C51.904,34.1104304 53.696,33.4738027 55.269,33.9993209 C57.004,34.5808943 58,36.3966847 58,38.9822341 C58,39.4717168 58.354,39.8891283 58.836,39.9692073 C59.569,40.0913277 66,41.3515703 66,47.9911171 C66,54.8678977 59.281,54.996024 59,54.998026 L36,54.998026 L36,57 L59.002,57 C62.114,56.9939941 68,55.1041306 68,47.9911171 C68,41.7839967 63.279,38.989241 59.971,38.1634268 L59.971,38.1634268 Z M31,52.996052 L45,52.996052 L45,50.994078 L31,50.994078 L31,52.996052 Z M27,57 L33,57 L33,54.998026 L27,54.998026 L27,57 Z M12,57 L15,57 L15,54.998026 L12,54.998026 L12,57 Z M15,48.9921041 L24,48.9921041 L24,46.9901301 L15,46.9901301 L15,48.9921041 Z M13,52.996052 L23,52.996052 L23,50.994078 L13,50.994078 L13,52.996052 Z M27,48.9921041 L34,48.9921041 L34,46.9901301 L27,46.9901301 L27,48.9921041 Z M17,57 L25,57 L25,54.998026 L17,54.998026 L17,57 Z" id="aws0-5" fill="#FFFFFF"/>
+    </g>
+</svg><text x="1059.0" y="235" text-anchor="middle" font-size="17" font-weight="600" fill="#DDE6EF">CloudTrail</text></g><g><title>S3</title><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="84" height="84" viewBox="0 0 80 80" version="1.1" x="1145.0" y="101.0">
+    <title>Icon-Architecture/64/Arch_Amazon-Simple-Storage-Service_64</title>
+    <g id="aws1-2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="aws1-3" fill="#7AA116">
+            <rect id="aws1-4" x="0" y="0" width="80" height="80"/>
+        </g>
+        <g id="aws1-5" transform="translate(12.999900, 11.999600)" fill="#FFFFFF">
+            <path d="M47.836,30.893 L48.22,28.189 C51.761,30.31 51.807,31.186 51.8060132,31.21 C51.8,31.215 51.196,31.719 47.836,30.893 L47.836,30.893 Z M45.893,30.353 C39.773,28.501 31.25,24.591 27.801,22.961 C27.801,22.947 27.805,22.934 27.805,22.92 C27.805,21.595 26.727,20.517 25.401,20.517 C24.077,20.517 22.999,21.595 22.999,22.92 C22.999,24.245 24.077,25.323 25.401,25.323 C25.983,25.323 26.511,25.106 26.928,24.761 C30.986,26.682 39.443,30.535 45.608,32.355 L43.17,49.561 C43.163,49.608 43.16,49.655 43.16,49.702 C43.16,51.217 36.453,54 25.494,54 C14.419,54 7.641,51.217 7.641,49.702 C7.641,49.656 7.638,49.611 7.632,49.566 L2.538,12.359 C6.947,15.394 16.43,17 25.5,17 C34.556,17 44.023,15.4 48.441,12.374 L45.893,30.353 Z M2,8.478 C2.072,7.162 9.634,2 25.5,2 C41.364,2 48.927,7.161 49,8.478 L49,8.927 C48.13,11.878 38.33,15 25.5,15 C12.648,15 2.843,11.868 2,8.913 L2,8.478 Z M51,8.5 C51,5.035 41.066,0 25.5,0 C9.934,0 0,5.035 0,8.5 L0.094,9.254 L5.642,49.778 C5.775,54.31 17.861,56 25.494,56 C34.966,56 45.029,53.822 45.159,49.781 L47.555,32.884 C48.888,33.203 49.985,33.366 50.866,33.366 C52.049,33.366 52.849,33.077 53.334,32.499 C53.732,32.025 53.884,31.451 53.77,30.84 C53.511,29.456 51.868,27.964 48.522,26.055 L50.898,9.293 L51,8.5 Z" id="aws1-6"/>
+        </g>
+    </g>
+</svg><text x="1187.0" y="235" text-anchor="middle" font-size="17" font-weight="600" fill="#DDE6EF">S3</text></g><g><title>IAM</title><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="84" height="84" viewBox="0 0 80 80" version="1.1" x="1251.0" y="101.0">
+    <title>Icon-Architecture/64/Arch_AWS-Identity-and-Access-Management_64</title>
+    <g id="aws2-2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="aws2-3" fill="#DD344C">
+            <rect id="aws2-4" x="0" y="0" width="80" height="80"/>
+        </g>
+        <path d="M14,59 L66,59 L66,21 L14,21 L14,59 Z M68,20 L68,60 C68,60.552 67.553,61 67,61 L13,61 C12.447,61 12,60.552 12,60 L12,20 C12,19.448 12.447,19 13,19 L67,19 C67.553,19 68,19.448 68,20 L68,20 Z M44,48 L59,48 L59,46 L44,46 L44,48 Z M57,42 L62,42 L62,40 L57,40 L57,42 Z M44,42 L52,42 L52,40 L44,40 L44,42 Z M29,46 C29,45.449 28.552,45 28,45 C27.448,45 27,45.449 27,46 C27,46.551 27.448,47 28,47 C28.552,47 29,46.551 29,46 L29,46 Z M31,46 C31,47.302 30.161,48.401 29,48.816 L29,51 L27,51 L27,48.815 C25.839,48.401 25,47.302 25,46 C25,44.346 26.346,43 28,43 C29.654,43 31,44.346 31,46 L31,46 Z M19,53.993 L36.994,54 L36.996,50 L33,50 L33,48 L36.996,48 L36.998,45 L33,45 L33,43 L36.999,43 L37,40.007 L19.006,40 L19,53.993 Z M22,38.001 L34,38.006 L34,31 C34.001,28.697 31.197,26.677 28,26.675 L27.996,26.675 C24.804,26.675 22.004,28.696 22.002,31 L22,38.001 Z M17,54.992 L17.006,39 C17.006,38.734 17.111,38.48 17.299,38.292 C17.486,38.105 17.741,38 18.006,38 L20,38.001 L20.002,31 C20.004,27.512 23.59,24.675 27.996,24.675 L28,24.675 C32.412,24.677 36.001,27.515 36,31 L36,38.007 L38,38.008 C38.553,38.008 39,38.456 39,39.008 L38.994,55 C38.994,55.266 38.889,55.52 38.701,55.708 C38.514,55.895 38.259,56 37.994,56 L18,55.992 C17.447,55.992 17,55.544 17,54.992 L17,54.992 Z M60,36 L62,36 L62,34 L60,34 L60,36 Z M44,36 L55,36 L55,34 L44,34 L44,36 Z" id="aws2-5" fill="#FFFFFF"/>
+    </g>
+</svg><text x="1293.0" y="235" text-anchor="middle" font-size="17" font-weight="600" fill="#DDE6EF">IAM</text></g><text x="1321" y="299" text-anchor="end" font-size="22" font-weight="600" fill="#F3F6FA">by</text><text x="1396" y="299" text-anchor="end" font-size="22" fill="#FF9900" font-weight="800" letter-spacing="1">SRKN</text></g></svg>
