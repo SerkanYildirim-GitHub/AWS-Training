@@ -132,29 +132,31 @@ I opened **VPC → Create VPC → VPC and more** and used the `SY-ELB` name pref
 | DNS settings | Both enabled |
 | Tags | `Project=SY-AWS-Training`, `Purpose=ElasticLoadBalancing` |
 
-Each `/24` contains 256 addresses, of which five are reserved by AWS. I selected two AZs so the same architecture could support each of the three load balancer types.
+The `/16` VPC address space provided room for separate, non-overlapping subnet ranges. Each `/24` contains 256 addresses, of which five are reserved by AWS; the remaining capacity was sufficient for the small number of resources in this exercise. Two Availability Zones supported the three load balancer architectures and enabled comparison of application failure behavior across zones.
 
-<table><tr><td align="center"><a href="images/screenshot-01.png"><img src="images/screenshot-01.png" alt="Screenshot 01: VPC and more wizard with SY-ELB prefix and 10.0.0.0/16 IPv4 CIDR." width="900"></a></td></tr></table>
+Private subnets and NAT gateways were unnecessary for this training topology because the EC2 hosts used public IPv4 addresses and internet gateway routing for SSH and software installation. Omitting NAT gateways avoided their additional hourly and data-processing charges. VPC endpoints were not needed for private AWS service connectivity in this exercise. DNS resolution supports hostname lookups and DNS hostnames enable appropriate EC2 DNS naming; these settings do not replace routing. IPv4 alone was sufficient for the lab's scope. Default tenancy avoids the need for dedicated host hardware.
 
-<p><sub><strong>Screenshot 01:</strong> VPC and more wizard with SY-ELB prefix and 10.0.0.0/16 IPv4 CIDR.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-01.png"><img src="images/screenshot-01.png" alt="Screenshot 01: Configuring the VPC and IPv4 address space for the Elastic Load Balancing infrastructure." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-02.png"><img src="images/screenshot-02.png" alt="Screenshot 02: Two public /24 subnets in us-east-1a and us-east-1b; zero private subnets." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 01:</strong> Configuring the VPC and IPv4 address space for the Elastic Load Balancing infrastructure.</sub></p>
 
-<p><sub><strong>Screenshot 02:</strong> Two public /24 subnets in us-east-1a and us-east-1b; zero private subnets.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-02.png"><img src="images/screenshot-02.png" alt="Screenshot 02: Configuring two public subnets across separate Availability Zones to support multi-AZ load balancing." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-03.png"><img src="images/screenshot-03.png" alt="Screenshot 03: NAT and endpoints set to None, DNS enabled, and project tags." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 02:</strong> Configuring two public subnets across separate Availability Zones to support multi-AZ load balancing.</sub></p>
 
-<p><sub><strong>Screenshot 03:</strong> NAT and endpoints set to None, DNS enabled, and project tags.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-03.png"><img src="images/screenshot-03.png" alt="Screenshot 03: Completing the VPC configuration with DNS support enabled and without unnecessary NAT gateways or VPC endpoints." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 03:</strong> Completing the VPC configuration with DNS support enabled and without unnecessary NAT gateways or VPC endpoints.</sub></p>
 
 I inspected the subnet and VPC inventories after provisioning. Both subnets were available; the VPC showed the correct CIDR and DNS configuration. The later ALB subnet mapping also confirmed IGW routes for both subnets.
 
-<table><tr><td align="center"><a href="images/screenshot-04.png"><img src="images/screenshot-04.png" alt="Screenshot 04: Two available public subnets and their CIDR blocks." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-04.png"><img src="images/screenshot-04.png" alt="Screenshot 04: Verifying the successful creation of the two public subnets required for the multi-AZ deployment." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 04:</strong> Two available public subnets and their CIDR blocks.</sub></p>
+<p><sub><strong>Screenshot 04:</strong> Verifying the successful creation of the two public subnets required for the multi-AZ deployment.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-05.png"><img src="images/screenshot-05.png" alt="Screenshot 05: Available VPC with DNS resolution enabled and account identifier masked." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-05.png"><img src="images/screenshot-05.png" alt="Screenshot 05: Verifying the dedicated VPC, its IPv4 address space, and DNS configuration before deploying application resources." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 05:</strong> Available VPC with DNS resolution enabled and account identifier masked.</sub></p>
+<p><sub><strong>Screenshot 05:</strong> Verifying the dedicated VPC, its IPv4 address space, and DNS configuration before deploying application resources.</sub></p>
 
 ### 2.2 Security boundaries
 
@@ -170,17 +172,19 @@ I created separate security groups for the load balancers and the backend EC2 in
 
 I tagged the groups with `Project=SY-AWS-Training` and purposes `LoadBalancerAccess` and `BackendServerAccess`, respectively.
 
-<table><tr><td align="center"><a href="images/screenshot-06.png"><img src="images/screenshot-06.png" alt="Screenshot 06: Load balancer security group with public HTTP and outbound traffic." width="900"></a></td></tr></table>
+The backend security-group reference permits HTTP traffic associated with the load balancer security group without opening port 80 to the entire internet. Restricted SSH provides a separate administrative path. Unrestricted outbound access simplifies package installation and communication during this controlled exercise; production egress rules should be evaluated against application requirements. The separate groups make the client-facing and backend security boundaries explicit.
 
-<p><sub><strong>Screenshot 06:</strong> Load balancer security group with public HTTP and outbound traffic.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-06.png"><img src="images/screenshot-06.png" alt="Screenshot 06: Configuring the load balancer security group to accept HTTP requests from internet clients and permit outbound communication with backend servers." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-07.png"><img src="images/screenshot-07.png" alt="Screenshot 07: Backend security group with restricted SSH and HTTP from the load balancer security group." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 06:</strong> Configuring the load balancer security group to accept HTTP requests from internet clients and permit outbound communication with backend servers.</sub></p>
 
-<p><sub><strong>Screenshot 07:</strong> Backend security group with restricted SSH and HTTP from the load balancer security group.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-07.png"><img src="images/screenshot-07.png" alt="Screenshot 07: Configuring backend security rules to restrict administrative SSH access and allow application traffic through the load balancers." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-08.png"><img src="images/screenshot-08.png" alt="Screenshot 08: Successful security group creation and both group names." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 07:</strong> Configuring backend security rules to restrict administrative SSH access and allow application traffic through the load balancers.</sub></p>
 
-<p><sub><strong>Screenshot 08:</strong> Successful security group creation and both group names.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-08.png"><img src="images/screenshot-08.png" alt="Screenshot 08: Verifying the creation of separate security groups for client-facing load balancers and backend EC2 instances." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 08:</strong> Verifying the creation of separate security groups for client-facing load balancers and backend EC2 instances.</sub></p>
 
 > [!IMPORTANT]
 > **SAA-C03 EXAM CONNECTION**
@@ -214,13 +218,15 @@ I launched `SY-ELB-EC2-A` in `us-east-1a` with Amazon Linux 2023 and a `t3.micro
 
 The later public IPv4 differed from the initial value; this is consistent with an EC2 lifecycle change. The evidence does not isolate the exact operation causing that change. The private address remained the same.
 
-<table><tr><td align="center"><a href="images/screenshot-09.png"><img src="images/screenshot-09.png" alt="Screenshot 09: Server A running as t3.micro with EC2 checks passed." width="900"></a></td></tr></table>
+Amazon Linux 2023 provides an AWS-maintained Linux environment for Apache and command-line administration. The small, burstable `t3.micro` was appropriate for functional testing rather than production-scale performance testing. Requiring IMDSv2 prevents tokenless IMDSv1 metadata requests and reduces metadata exposure. User Data provides an automated initial configuration rather than requiring manual software installation after launch.
 
-<p><sub><strong>Screenshot 09:</strong> Server A running as t3.micro with EC2 checks passed.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-09.png"><img src="images/screenshot-09.png" alt="Screenshot 09: Verifying the successful deployment and infrastructure health of the first EC2 web server." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-10.png"><img src="images/screenshot-10.png" alt="Screenshot 10: Server A instance details, private address and required IMDSv2." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 09:</strong> Verifying the successful deployment and infrastructure health of the first EC2 web server.</sub></p>
 
-<p><sub><strong>Screenshot 10:</strong> Server A instance details, private address and required IMDSv2.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-10.png"><img src="images/screenshot-10.png" alt="Screenshot 10: Verifying the instance&#x27;s network placement, IPv4 addressing, and IMDSv2 metadata security configuration." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 10:</strong> Verifying the instance's network placement, IPv4 addressing, and IMDSv2 metadata security configuration.</sub></p>
 
 I connected to the instance and checked its initialization and application response:
 
@@ -233,9 +239,9 @@ curl -I http://localhost
 ls -lh /var/www/html/index.html
 ```
 
-<table><tr><td align="center"><a href="images/screenshot-11.png"><img src="images/screenshot-11.png" alt="Screenshot 11: Cloud-init completed, Apache active and enabled, and localhost HTTP 200." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-11.png"><img src="images/screenshot-11.png" alt="Screenshot 11: Verifying successful User Data initialization, Apache service availability, automatic service startup, and a successful local HTTP response." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 11:</strong> Cloud-init completed, Apache active and enabled, and localhost HTTP 200.</sub></p>
+<p><sub><strong>Screenshot 11:</strong> Verifying successful User Data initialization, Apache service availability, automatic service startup, and a successful local HTTP response.</sub></p>
 
 ### 3.2 Creating a reusable custom AMI
 
@@ -245,19 +251,19 @@ My objective was to verify whether the operating system, installed Apache packag
 
 I selected Server A in the EC2 inventory and chose **Actions → Image and templates → Create image**. I named the AMI `SY-ELB-WebServer-AMI` and described it as Amazon Linux 2023 with a preconfigured Apache web server. I left reboot enabled for filesystem consistency and tagged the image and snapshots together. The creation form showed an 8 GiB EBS root device and delete-on-termination enabled. I confirmed that the private AMI reached `Available` before launching another instance.
 
-An EBS-backed AMI references snapshot data and launch configuration; it is not a running instance. Deregistering an AMI does not necessarily delete its backing snapshots.
+An EBS-backed AMI references snapshot data and launch configuration; it is not a running instance. Rebooting the source instance during image creation helps reduce the risk of capturing inconsistent filesystem data. The root-device delete-on-termination setting controls removal of the launched instance's root EBS volume; it does not automatically remove the AMI or its backing snapshots. Tagging the image and snapshots together helps identify the related resources during image management and eventual cleanup. Deregistering an AMI does not necessarily delete its backing snapshots.
 
-<table><tr><td align="center"><a href="images/screenshot-12.png"><img src="images/screenshot-12.png" alt="Screenshot 12: EC2 Actions menu showing Create image." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-12.png"><img src="images/screenshot-12.png" alt="Screenshot 12: Initiating the creation of a reusable Amazon Machine Image from the configured Apache web server." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 12:</strong> EC2 Actions menu showing Create image.</sub></p>
+<p><sub><strong>Screenshot 12:</strong> Initiating the creation of a reusable Amazon Machine Image from the configured Apache web server.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-13.png"><img src="images/screenshot-13.png" alt="Screenshot 13: Custom AMI configuration, reboot option and EBS snapshot tags." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-13.png"><img src="images/screenshot-13.png" alt="Screenshot 13: Configuring the custom AMI and its backing EBS snapshot, with instance reboot enabled to improve filesystem consistency during image creation." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 13:</strong> Custom AMI configuration, reboot option and EBS snapshot tags.</sub></p>
+<p><sub><strong>Screenshot 13:</strong> Configuring the custom AMI and its backing EBS snapshot, with instance reboot enabled to improve filesystem consistency during image creation.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-14.png"><img src="images/screenshot-14.png" alt="Screenshot 14: Private custom AMI in Available state." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-14.png"><img src="images/screenshot-14.png" alt="Screenshot 14: Verifying that the custom AMI is private, available, and ready for launching additional EC2 instances." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 14:</strong> Private custom AMI in Available state.</sub></p>
+<p><sub><strong>Screenshot 14:</strong> Verifying that the custom AMI is private, available, and ready for launching additional EC2 instances.</sub></p>
 
 ### 3.3 Launching and customizing Server B
 
@@ -274,23 +280,25 @@ I selected **My AMIs → Owned by me** and launched `SY-ELB-EC2-B` from `SY-ELB-
 
 I verified both instances were Running with 3/3 status checks passed.
 
-<table><tr><td align="center"><a href="images/screenshot-15.png"><img src="images/screenshot-15.png" alt="Screenshot 15: Server B launch wizard selecting the custom AMI." width="900"></a></td></tr></table>
+Placing Server B in a different Availability Zone established the topology needed to compare load distribution and application failure isolation. Reusing the same instance type and backend security group kept the servers comparable. The existing SSH key pair and public IPv4 assignment supported direct administrative access while the security group restricted inbound traffic. The contrasting colors and labels distinguish backend responses without additional application logging.
 
-<p><sub><strong>Screenshot 15:</strong> Server B launch wizard selecting the custom AMI.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-15.png"><img src="images/screenshot-15.png" alt="Screenshot 15: Launching the second EC2 web server from the custom AMI to reproduce the previously configured software environment." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-16.png"><img src="images/screenshot-16.png" alt="Screenshot 16: Server B instance type, key pair, second subnet and existing security group." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 15:</strong> Launching the second EC2 web server from the custom AMI to reproduce the previously configured software environment.</sub></p>
 
-<p><sub><strong>Screenshot 16:</strong> Server B instance type, key pair, second subnet and existing security group.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-16.png"><img src="images/screenshot-16.png" alt="Screenshot 16: Configuring the second web server in a separate Availability Zone while reusing the existing administrative access and network security configuration." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-17.png"><img src="images/screenshot-17.png" alt="Screenshot 17: Two running EC2 instances across separate AZs with checks passed." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 16:</strong> Configuring the second web server in a separate Availability Zone while reusing the existing administrative access and network security configuration.</sub></p>
 
-<p><sub><strong>Screenshot 17:</strong> Two running EC2 instances across separate AZs with checks passed.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-17.png"><img src="images/screenshot-17.png" alt="Screenshot 17: Verifying that both backend EC2 instances are operational across separate Availability Zones." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 17:</strong> Verifying that both backend EC2 instances are operational across separate Availability Zones.</sub></p>
 
 The cloned instance already had Apache installed, active and enabled. Its copied HTML still identified Server A, proving that the software and page survived image creation and launch. I checked the package and page before altering it.
 
-<table><tr><td align="center"><a href="images/screenshot-18.png"><img src="images/screenshot-18.png" alt="Screenshot 18: Cloned server running Apache and retaining Server A HTML before customization." width="791"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-18.png"><img src="images/screenshot-18.png" alt="Screenshot 18: Verifying that the custom AMI preserved the installed Apache software, service configuration, and original website content without requiring reinstallation." width="791"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 18:</strong> Cloned server running Apache and retaining Server A HTML before customization.</sub></p>
+<p><sub><strong>Screenshot 18:</strong> Verifying that the custom AMI preserved the installed Apache software, service configuration, and original website content without requiring reinstallation.</sub></p>
 
 I changed the HTML to identify the second server. The following command modified the existing file rather than reinstalling the web server:
 
@@ -308,9 +316,9 @@ curl -I http://localhost
 
 `sed -i` modifies the file in place; each `-e` supplies one replacement expression. The grep output and HTTP 200 response confirmed the blue page was present and Apache served it.
 
-<table><tr><td align="center"><a href="images/screenshot-19.png"><img src="images/screenshot-19.png" alt="Screenshot 19: Server B customization with sed and localhost HTTP 200." width="797"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-19.png"><img src="images/screenshot-19.png" alt="Screenshot 19: Customizing the cloned server&#x27;s website to distinguish it from Server A and verifying that Apache successfully serves the modified content." width="797"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 19:</strong> Server B customization with sed and localhost HTTP 200.</sub></p>
+<p><sub><strong>Screenshot 19:</strong> Customizing the cloned server's website to distinguish it from Server A and verifying that Apache successfully serves the modified content.</sub></p>
 
 > [!NOTE]
 > **KEY TAKEAWAY**
@@ -328,41 +336,43 @@ curl -I http://localhost
 
 I navigated to **EC2 → Load Balancing → Load Balancers**. The console displayed separate tabs for Elastic Load Balancing and Elastic Load Balancing for Envoy, and a comparison view for ALB, NLB, GWLB and Envoy. The previous-generation Classic Load Balancer was available in an expandable section. I selected Classic for the first implementation rather than treating it as the preferred option for new production applications.
 
-<table><tr><td align="center"><a href="images/screenshot-20.png"><img src="images/screenshot-20.png" alt="Screenshot 20: Updated EC2 Load balancers inventory with no load balancers." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-20.png"><img src="images/screenshot-20.png" alt="Screenshot 20: Inspecting the load balancer inventory before beginning the first Elastic Load Balancing implementation." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 20:</strong> Updated EC2 Load balancers inventory with no load balancers.</sub></p>
+<p><sub><strong>Screenshot 20:</strong> Inspecting the load balancer inventory before beginning the first Elastic Load Balancing implementation.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-21.png"><img src="images/screenshot-21.png" alt="Screenshot 21: Load balancer comparison including the Envoy offering." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-21.png"><img src="images/screenshot-21.png" alt="Screenshot 21: Reviewing the available load balancing services and their supported application, transport, and network inspection use cases." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 21:</strong> Load balancer comparison including the Envoy offering.</sub></p>
+<p><sub><strong>Screenshot 21:</strong> Reviewing the available load balancing services and their supported application, transport, and network inspection use cases.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-22.png"><img src="images/screenshot-22.png" alt="Screenshot 22: Classic Load Balancer listed as previous generation." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-22.png"><img src="images/screenshot-22.png" alt="Screenshot 22: Identifying the previous-generation Classic Load Balancer for comparison with modern AWS load balancing architectures." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 22:</strong> Classic Load Balancer listed as previous generation.</sub></p>
+<p><sub><strong>Screenshot 22:</strong> Identifying the previous-generation Classic Load Balancer for comparison with modern AWS load balancing architectures.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-23.png"><img src="images/screenshot-23.png" alt="Screenshot 23: Classic Load Balancer creation overview." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-23.png"><img src="images/screenshot-23.png" alt="Screenshot 23: Reviewing the Classic Load Balancer architecture before configuring client listeners and backend instance registration." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 23:</strong> Classic Load Balancer creation overview.</sub></p>
+<p><sub><strong>Screenshot 23:</strong> Reviewing the Classic Load Balancer architecture before configuring client listeners and backend instance registration.</sub></p>
 
 ### 4.2 CLB network, listener and registration
 
 I created an internet-facing `SY-ELB-CLB`, selected `SY-ELB-vpc`, enabled both public AZ subnets, and attached `SY-ELB-LB-SG`. The listener accepted HTTP on port 80 and forwarded HTTP on port 80 directly to the registered instances. Unlike ALB/NLB, CLB does not require separate target groups.
 
-<table><tr><td align="center"><a href="images/screenshot-24.png"><img src="images/screenshot-24.png" alt="Screenshot 24: CLB name, internet-facing scheme and VPC selection." width="900"></a></td></tr></table>
+The internet-facing scheme provided a public application endpoint for browser testing. Mapping both public subnets allowed load balancer nodes to operate in the same two Availability Zones as the backend instances. HTTP on port 80 matched the Apache configuration and kept the exercise focused on distribution and health checks rather than TLS or certificate management. A production internet-facing web application should normally use HTTPS.
 
-<p><sub><strong>Screenshot 24:</strong> CLB name, internet-facing scheme and VPC selection.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-24.png"><img src="images/screenshot-24.png" alt="Screenshot 24: Configuring an internet-facing Classic Load Balancer within the dedicated application VPC." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-25.png"><img src="images/screenshot-25.png" alt="Screenshot 25: Two public subnets and SY-ELB-LB-SG." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 24:</strong> Configuring an internet-facing Classic Load Balancer within the dedicated application VPC.</sub></p>
 
-<p><sub><strong>Screenshot 25:</strong> Two public subnets and SY-ELB-LB-SG.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-25.png"><img src="images/screenshot-25.png" alt="Screenshot 25: Configuring the Classic Load Balancer across two public Availability Zone subnets and applying the client-facing security group." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-26.png"><img src="images/screenshot-26.png" alt="Screenshot 26: Classic HTTP:80 listener forwarding to instance HTTP:80." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 25:</strong> Configuring the Classic Load Balancer across two public Availability Zone subnets and applying the client-facing security group.</sub></p>
 
-<p><sub><strong>Screenshot 26:</strong> Classic HTTP:80 listener forwarding to instance HTTP:80.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-26.png"><img src="images/screenshot-26.png" alt="Screenshot 26: Configuring the HTTP listener to accept client requests on port 80 and forward them directly to the Apache web servers." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-27.png"><img src="images/screenshot-27.png" alt="Screenshot 27: Both running EC2 instances selected for CLB registration." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 26:</strong> Configuring the HTTP listener to accept client requests on port 80 and forward them directly to the Apache web servers.</sub></p>
 
-<p><sub><strong>Screenshot 27:</strong> Both running EC2 instances selected for CLB registration.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-27.png"><img src="images/screenshot-27.png" alt="Screenshot 27: Registering both EC2 web servers as backend instances to distribute client requests across separate Availability Zones." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 27:</strong> Registering both EC2 web servers as backend instances to distribute client requests across separate Availability Zones.</sub></p>
 
 ### 4.3 Health checks, attributes and creation
 
@@ -380,23 +390,37 @@ I created an internet-facing `SY-ELB-CLB`, selected `SY-ELB-vpc`, enabled both p
 
 I reduced the healthy threshold from its earlier value of ten to two before creation. The rapid timing made controlled failures easy to observe; it is not a guaranteed ten-second recovery SLA. Connection draining allows existing requests/connections a bounded completion interval during deregistration; it is not a delay before every health-check transition.
 
-<table><tr><td align="center"><a href="images/screenshot-28.png"><img src="images/screenshot-28.png" alt="Screenshot 28: Corrected CLB health checks with thresholds of two." width="900"></a></td></tr></table>
+The health check targeted the actual Apache page rather than relying on EC2 infrastructure status. The selected timing and thresholds made the controlled failures and recoveries observable within a short session.
 
-<p><sub><strong>Screenshot 28:</strong> Corrected CLB health checks with thresholds of two.</sub></p>
+| Health check or attribute | Technical rationale |
+|---|---|
+| HTTP on port 80, `/index.html` | Checks that the actual web application responds successfully. |
+| Response timeout: 2 s | Limits how long a probe waits for a response. |
+| Interval: 5 s | Makes application failures observable during a short lab session. |
+| Unhealthy threshold: 2 | Requires two consecutive failed checks before declaring an instance unhealthy. |
+| Healthy threshold: 2 | Requires two consecutive successful checks before an unhealthy instance returns to service. |
+| Cross-zone load balancing | Permits nodes to distribute requests across healthy registered instances in enabled zones. |
+| Connection draining: 300 s | Provides a bounded period for eligible existing connections to finish during deregistration. |
 
-<table><tr><td align="center"><a href="images/screenshot-29.png"><img src="images/screenshot-29.png" alt="Screenshot 29: Cross-zone balancing, 300-second connection draining and tags." width="900"></a></td></tr></table>
+Production settings should balance detection speed, response times, transient failures and operational stability.
 
-<p><sub><strong>Screenshot 29:</strong> Cross-zone balancing, 300-second connection draining and tags.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-28.png"><img src="images/screenshot-28.png" alt="Screenshot 28: Configuring application-level HTTP health checks with shorter detection and recovery thresholds for controlled failure testing." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-30.png"><img src="images/screenshot-30.png" alt="Screenshot 30: CLB final configuration review." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 28:</strong> Configuring application-level HTTP health checks with shorter detection and recovery thresholds for controlled failure testing.</sub></p>
 
-<p><sub><strong>Screenshot 30:</strong> CLB final configuration review.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-29.png"><img src="images/screenshot-29.png" alt="Screenshot 29: Enabling cross-zone load balancing and connection draining to support traffic distribution across Availability Zones and graceful instance deregistration." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 29:</strong> Enabling cross-zone load balancing and connection draining to support traffic distribution across Availability Zones and graceful instance deregistration.</sub></p>
+
+<table><tr><td align="center"><a href="images/screenshot-30.png"><img src="images/screenshot-30.png" alt="Screenshot 30: Reviewing the Classic Load Balancer&#x27;s network placement, listeners, backend registration, and health-check configuration before deployment." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 30:</strong> Reviewing the Classic Load Balancer's network placement, listeners, backend registration, and health-check configuration before deployment.</sub></p>
 
 I selected Create load balancer. The success banner and `2 of 2 instances in service` confirmed the CLB had been created and both servers were eligible for traffic. Its DNS name was `SY-ELB-CLB-1631824109.us-east-1.elb.amazonaws.com`.
 
-<table><tr><td align="center"><a href="images/screenshot-31.png"><img src="images/screenshot-31.png" alt="Screenshot 31: CLB created successfully with two instances in service." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-31.png"><img src="images/screenshot-31.png" alt="Screenshot 31: Verifying successful Classic Load Balancer deployment and confirming that both registered backend instances are in service." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 31:</strong> CLB created successfully with two instances in service.</sub></p>
+<p><sub><strong>Screenshot 31:</strong> Verifying successful Classic Load Balancer deployment and confirming that both registered backend instances are in service.</sub></p>
 
 ## 05 CLB Traffic Distribution, Failure and Recovery
 
@@ -404,43 +428,45 @@ I selected Create load balancer. The success banner and `2 of 2 instances in ser
 
 I opened the CLB DNS endpoint in a browser. Separate requests showed the blue B page and orange A page using the same hostname. The pages confirmed that both servers were serving the common application endpoint; they did not prove strict request-by-request alternation.
 
-<table><tr><td align="center"><a href="images/screenshot-32.png"><img src="images/screenshot-32.png" alt="Screenshot 32: CLB DNS endpoint returning Web Server B." width="701"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-32.png"><img src="images/screenshot-32.png" alt="Screenshot 32: Verifying that the Classic Load Balancer successfully routes an HTTP request to Web Server B through the shared application endpoint." width="701"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 32:</strong> CLB DNS endpoint returning Web Server B.</sub></p>
+<p><sub><strong>Screenshot 32:</strong> Verifying that the Classic Load Balancer successfully routes an HTTP request to Web Server B through the shared application endpoint.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-33.png"><img src="images/screenshot-33.png" alt="Screenshot 33: Same CLB DNS endpoint returning Web Server A." width="704"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-33.png"><img src="images/screenshot-33.png" alt="Screenshot 33: Confirming that the same Classic Load Balancer endpoint can distribute requests to Web Server A." width="704"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 33:</strong> Same CLB DNS endpoint returning Web Server A.</sub></p>
+<p><sub><strong>Screenshot 33:</strong> Confirming that the same Classic Load Balancer endpoint can distribute requests to Web Server A.</sub></p>
 
 ### 5.2 Failure injection and recovery
 
 I connected to both instances by SSH. I used `sudo systemctl stop httpd` to simulate application service failure without stopping the EC2 instance, and `systemctl is-active httpd` to verify the service state. With A stopped and B active, the CLB endpoint served B.
 
-<table><tr><td align="center"><a href="images/screenshot-34.png"><img src="images/screenshot-34.png" alt="Screenshot 34: Apache stopped on A; CLB endpoint still serves B." width="900"></a></td></tr></table>
+Stopping Apache independently of EC2 isolated application availability from infrastructure availability. An instance can remain running while its application is unavailable; service-level health checks detect that distinction.
 
-<p><sub><strong>Screenshot 34:</strong> Apache stopped on A; CLB endpoint still serves B.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-34.png"><img src="images/screenshot-34.png" alt="Screenshot 34: Simulating an application service failure on Server A and verifying continued application availability through Server B." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 34:</strong> Simulating an application service failure on Server A and verifying continued application availability through Server B.</sub></p>
 
 I stopped Apache on B as well. Both services were inactive and the browser returned HTTP 503. This observed response is consistent with a CLB having no healthy instance available to serve the request.
 
-<table><tr><td align="center"><a href="images/screenshot-35.png"><img src="images/screenshot-35.png" alt="Screenshot 35: Both Apache services inactive; CLB returns HTTP 503." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-35.png"><img src="images/screenshot-35.png" alt="Screenshot 35: Testing complete backend application failure and observing the Classic Load Balancer&#x27;s HTTP 503 Service Unavailable response." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 35:</strong> Both Apache services inactive; CLB returns HTTP 503.</sub></p>
+<p><sub><strong>Screenshot 35:</strong> Testing complete backend application failure and observing the Classic Load Balancer's HTTP 503 Service Unavailable response.</sub></p>
 
 I started Apache on A while B remained inactive. The same CLB endpoint recovered and returned the orange A page.
 
-<table><tr><td align="center"><a href="images/screenshot-36.png"><img src="images/screenshot-36.png" alt="Screenshot 36: Apache restored on A while B remains inactive; CLB serves A." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-36.png"><img src="images/screenshot-36.png" alt="Screenshot 36: Restoring one backend application service and verifying that the Classic Load Balancer resumes serving requests through the recovered server." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 36:</strong> Apache restored on A while B remains inactive; CLB serves A.</sub></p>
+<p><sub><strong>Screenshot 36:</strong> Restoring one backend application service and verifying that the Classic Load Balancer resumes serving requests through the recovered server.</sub></p>
 
 I started Apache on B and confirmed both services were active and both pages were reachable. The CLB dashboard showed one in-service target in each AZ.
 
-<table><tr><td align="center"><a href="images/screenshot-37.png"><img src="images/screenshot-37.png" alt="Screenshot 37: Both Apache services active and both pages reachable through CLB." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-37.png"><img src="images/screenshot-37.png" alt="Screenshot 37: Verifying full application recovery and successful request distribution to both restored backend web servers." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 37:</strong> Both Apache services active and both pages reachable through CLB.</sub></p>
+<p><sub><strong>Screenshot 37:</strong> Verifying full application recovery and successful request distribution to both restored backend web servers.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-38.png"><img src="images/screenshot-38.png" alt="Screenshot 38: CLB final status: one in-service instance per AZ." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-38.png"><img src="images/screenshot-38.png" alt="Screenshot 38: Confirming that both Availability Zones have an in-service backend instance following the failure and recovery tests." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 38:</strong> CLB final status: one in-service instance per AZ.</sub></p>
+<p><sub><strong>Screenshot 38:</strong> Confirming that both Availability Zones have an in-service backend instance following the failure and recovery tests.</sub></p>
 
 | Test | Server A | Server B | Observed CLB result |
 |---|---|---|---|
@@ -475,39 +501,55 @@ I opened **EC2 → Target Groups → Create target group**. I selected Instances
 
 The group was tagged `Name=SY-ALB-TG-All`, `Project=SY-AWS-Training`, `Purpose=DefaultApplicationRouting`.
 
-<table><tr><td align="center"><a href="images/screenshot-39.png"><img src="images/screenshot-39.png" alt="Screenshot 39: ALB target group wizard: Instances, SY-ALB-TG-All and HTTP:80." width="900"></a></td></tr></table>
+Unlike CLB, ALB uses target groups to separate listener routing from backend registration and health management. Different HTTP requests can therefore be directed to different backend pools.
 
-<p><sub><strong>Screenshot 39:</strong> ALB target group wizard: Instances, SY-ALB-TG-All and HTTP:80.</sub></p>
+| Configuration | Technical rationale |
+|---|---|
+| Instance target type | Registers EC2 instances directly by instance identity. |
+| HTTP:80 | Matches the Apache application protocol and port. |
+| IPv4 | Matches the VPC and backend addressing. |
+| HTTP1 | Matches the existing HTTP application without requiring HTTP/2 or gRPC. |
+| Traffic port | Tests the same port that serves client requests. |
+| `/index.html` | Probes the existing application page. |
+| Success code `200` | Requires a successful HTTP response rather than accepting a redirect as healthy. |
+| Health check timing and thresholds | Supports the same rapid, controlled failure tests described in Section 4.3. |
+| Target optimizer off | Retains standard load balancing without specialized per-target concurrency enforcement or its additional agent. |
 
-<table><tr><td align="center"><a href="images/screenshot-40.png"><img src="images/screenshot-40.png" alt="Screenshot 40: IPv4, dedicated VPC, HTTP1 and /index.html health check." width="900"></a></td></tr></table>
+Target optimizer is intended for workloads requiring explicit control over concurrent requests per target. The simple Apache application did not require that capability.
 
-<p><sub><strong>Screenshot 40:</strong> IPv4, dedicated VPC, HTTP1 and /index.html health check.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-39.png"><img src="images/screenshot-39.png" alt="Screenshot 39: Configuring an instance-based target group to distribute HTTP application requests to the EC2 web servers." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-41.png"><img src="images/screenshot-41.png" alt="Screenshot 41: ALB health check port, thresholds, timeout, interval and success code." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 39:</strong> Configuring an instance-based target group to distribute HTTP application requests to the EC2 web servers.</sub></p>
 
-<p><sub><strong>Screenshot 41:</strong> ALB health check port, thresholds, timeout, interval and success code.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-40.png"><img src="images/screenshot-40.png" alt="Screenshot 40: Configuring the target group&#x27;s network and HTTP protocol settings, with an application health-check path to verify web server availability." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-42.png"><img src="images/screenshot-42.png" alt="Screenshot 42: Target optimizer off and default routing target group tags." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 40:</strong> Configuring the target group's network and HTTP protocol settings, with an application health-check path to verify web server availability.</sub></p>
 
-<p><sub><strong>Screenshot 42:</strong> Target optimizer off and default routing target group tags.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-41.png"><img src="images/screenshot-41.png" alt="Screenshot 41: Configuring application health-check timing, failure and recovery thresholds, and HTTP success criteria for controlled availability testing." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 41:</strong> Configuring application health-check timing, failure and recovery thresholds, and HTTP success criteria for controlled availability testing.</sub></p>
+
+<table><tr><td align="center"><a href="images/screenshot-42.png"><img src="images/screenshot-42.png" alt="Screenshot 42: Retaining standard application load balancing without enabling specialized target concurrency controls." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 42:</strong> Retaining standard application load balancing without enabling specialized target concurrency controls.</sub></p>
 
 I selected both running instances, kept port 80, and clicked **Include as pending below**. The review screen showed both targets; I created the group and confirmed its two registrations.
 
-<table><tr><td align="center"><a href="images/screenshot-43.png"><img src="images/screenshot-43.png" alt="Screenshot 43: Both EC2 instances selected on port 80." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-43.png"><img src="images/screenshot-43.png" alt="Screenshot 43: Selecting both EC2 web servers to participate in the default application traffic distribution." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 43:</strong> Both EC2 instances selected on port 80.</sub></p>
+<p><sub><strong>Screenshot 43:</strong> Selecting both EC2 web servers to participate in the default application traffic distribution.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-44.png"><img src="images/screenshot-44.png" alt="Screenshot 44: Both instances included as pending targets." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-44.png"><img src="images/screenshot-44.png" alt="Screenshot 44: Preparing both selected web servers for registration as HTTP application targets." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 44:</strong> Both instances included as pending targets.</sub></p>
+<p><sub><strong>Screenshot 44:</strong> Preparing both selected web servers for registration as HTTP application targets.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-45.png"><img src="images/screenshot-45.png" alt="Screenshot 45: Default target group review and registration settings." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-45.png"><img src="images/screenshot-45.png" alt="Screenshot 45: Reviewing the default target group&#x27;s forwarding protocol, health checks, and backend registration before creation." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 45:</strong> Default target group review and registration settings.</sub></p>
+<p><sub><strong>Screenshot 45:</strong> Reviewing the default target group's forwarding protocol, health checks, and backend registration before creation.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-46.png"><img src="images/screenshot-46.png" alt="Screenshot 46: Created default target group with two registered but unused targets." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-46.png"><img src="images/screenshot-46.png" alt="Screenshot 46: Verifying successful target group creation, with both backend instances awaiting association with an Application Load Balancer listener." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 46:</strong> Created default target group with two registered but unused targets.</sub></p>
+<p><sub><strong>Screenshot 46:</strong> Verifying successful target group creation, with both backend instances awaiting association with an Application Load Balancer listener.</sub></p>
 
 At this stage the targets were marked `Unused`, not `Unhealthy`, because no load balancer listener referenced the group. The anomaly detection status did not establish health; the target health column was authoritative for routing readiness.
 
@@ -523,21 +565,23 @@ I created `SY-ALB-TG-A` with only Server A and `SY-ALB-TG-B` with only Server B,
 
 Each instance could be registered in more than one group. A dedicated one-target group makes path routing easy to demonstrate but does not provide independent redundancy for that route.
 
-<table><tr><td align="center"><a href="images/screenshot-47.png"><img src="images/screenshot-47.png" alt="Screenshot 47: Corrected Server A target group review with rapid health checks." width="900"></a></td></tr></table>
+Using the same health-check configuration for all three groups established a consistent baseline for observing a single application failure in multiple target groups. The shared group retained an alternative backend, whereas each dedicated route intentionally had only one target.
 
-<p><sub><strong>Screenshot 47:</strong> Corrected Server A target group review with rapid health checks.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-47.png"><img src="images/screenshot-47.png" alt="Screenshot 47: Configuring a dedicated target group for Server A to support independent path-based application routing." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-48.png"><img src="images/screenshot-48.png" alt="Screenshot 48: Server B target group review with matching settings." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 47:</strong> Configuring a dedicated target group for Server A to support independent path-based application routing.</sub></p>
 
-<p><sub><strong>Screenshot 48:</strong> Server B target group review with matching settings.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-48.png"><img src="images/screenshot-48.png" alt="Screenshot 48: Configuring a dedicated target group for Server B using consistent health-check settings for comparative routing and failure testing." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-49.png"><img src="images/screenshot-49.png" alt="Screenshot 49: All three target groups listed before ALB association." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 48:</strong> Configuring a dedicated target group for Server B using consistent health-check settings for comparative routing and failure testing.</sub></p>
 
-<p><sub><strong>Screenshot 49:</strong> All three target groups listed before ALB association.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-49.png"><img src="images/screenshot-49.png" alt="Screenshot 49: Verifying the creation of the shared default target group and both dedicated path-based routing groups." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 49:</strong> Verifying the creation of the shared default target group and both dedicated path-based routing groups.</sub></p>
 
 ### 6.3 Creating real backend paths
 
-ALB path matching does not automatically create a directory on Apache and, without a configured rewrite, the path is passed through unchanged. I created `/server-a/` on A and `/server-b/` on B and copied the respective existing HTML page into each directory.
+ALB path matching does not automatically create a directory on Apache and, without a configured rewrite, the path is passed through unchanged. I created `/server-a/` on A and `/server-b/` on B and copied the respective existing HTML page into each directory. Preparing and testing the paths locally before configuring the listener separated application configuration from ALB routing, making it easier to identify whether a later HTTP error originated in the backend or the load balancer.
 
 **Server A:**
 
@@ -560,9 +604,9 @@ ls -l /var/www/html/server-b/
 
 The A test returned HTTP 200. The initial B command accidentally requested `/server-b/hostname` and returned HTTP 404. This was a path error, not an ELB health failure.
 
-<table><tr><td align="center"><a href="images/screenshot-50.png"><img src="images/screenshot-50.png" alt="Screenshot 50: Path-specific directories created; A returns 200 and mistyped B path returns 404." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-50.png"><img src="images/screenshot-50.png" alt="Screenshot 50: Preparing the application directories required for ALB path-based routing and identifying an incorrect request path during local HTTP verification." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 50:</strong> Path-specific directories created; A returns 200 and mistyped B path returns 404.</sub></p>
+<p><sub><strong>Screenshot 50:</strong> Preparing the application directories required for ALB path-based routing and identifying an incorrect request path during local HTTP verification.</sub></p>
 
 I checked the directory and file and corrected the request URL:
 
@@ -577,9 +621,9 @@ curl -I http://localhost/server-b/
 
 The screenshot shows the first corrected HTTP 200; I also confirmed the B test returned 200. Subsequent browser validation through the ALB confirmed the actual `/server-b/` path worked.
 
-<table><tr><td align="center"><a href="images/screenshot-51.png"><img src="images/screenshot-51.png" alt="Screenshot 51: Server B path troubleshooting and corrected HTTP check." width="663"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-51.png"><img src="images/screenshot-51.png" alt="Screenshot 51: Troubleshooting the incorrect Server B request path and verifying that Apache serves the expected application content." width="663"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 51:</strong> Server B path troubleshooting and corrected HTTP check.</sub></p>
+<p><sub><strong>Screenshot 51:</strong> Troubleshooting the incorrect Server B request path and verifying that Apache serves the expected application content.</sub></p>
 
 ## 07 Creating the Application Load Balancer
 
@@ -599,41 +643,45 @@ I chose **Create load balancer → Application Load Balancer** and named it `SY-
 
 The subnet mapping displayed IGW route checks for both selected subnets. No TLS listener was configured; the browser's Not secure label was expected for HTTP.
 
-<table><tr><td align="center"><a href="images/screenshot-52.png"><img src="images/screenshot-52.png" alt="Screenshot 52: ALB basic settings: internet-facing IPv4 and dedicated VPC." width="900"></a></td></tr></table>
+ALB provides Layer 7 routing based on HTTP request attributes. The default forwarding action supplied a working shared application endpoint before the more specific listener rules were introduced. A single group with weight 1 receives 100% of requests matching that action. Target group stickiness was unnecessary for a single-group forwarding action; it is distinct from target-level stickiness, which can associate a client session with a specific backend instance.
 
-<p><sub><strong>Screenshot 52:</strong> ALB basic settings: internet-facing IPv4 and dedicated VPC.</sub></p>
+The optional CloudFront, WAF and Global Accelerator integrations were outside the scope of the routing and availability comparison.
 
-<table><tr><td align="center"><a href="images/screenshot-53.png"><img src="images/screenshot-53.png" alt="Screenshot 53: ALB subnet mapping, security group and HTTP listener." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-52.png"><img src="images/screenshot-52.png" alt="Screenshot 52: Configuring an internet-facing Application Load Balancer to provide a public HTTP entry point for the multi-AZ web application." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 53:</strong> ALB subnet mapping, security group and HTTP listener.</sub></p>
+<p><sub><strong>Screenshot 52:</strong> Configuring an internet-facing Application Load Balancer to provide a public HTTP entry point for the multi-AZ web application.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-54.png"><img src="images/screenshot-54.png" alt="Screenshot 54: Default action forwards to SY-ALB-TG-All; group stickiness off." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-53.png"><img src="images/screenshot-53.png" alt="Screenshot 53: Configuring multi-AZ network placement, client-facing security, and the HTTP listener for application-layer traffic routing." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 54:</strong> Default action forwards to SY-ALB-TG-All; group stickiness off.</sub></p>
+<p><sub><strong>Screenshot 53:</strong> Configuring multi-AZ network placement, client-facing security, and the HTTP listener for application-layer traffic routing.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-55.png"><img src="images/screenshot-55.png" alt="Screenshot 55: ALB final review and project tags." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-54.png"><img src="images/screenshot-54.png" alt="Screenshot 54: Configuring the listener&#x27;s default forwarding action to distribute unmatched application requests through the shared backend target group." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 55:</strong> ALB final review and project tags.</sub></p>
+<p><sub><strong>Screenshot 54:</strong> Configuring the listener's default forwarding action to distribute unmatched application requests through the shared backend target group.</sub></p>
+
+<table><tr><td align="center"><a href="images/screenshot-55.png"><img src="images/screenshot-55.png" alt="Screenshot 55: Reviewing the Application Load Balancer&#x27;s networking, security, and listener configuration before deployment." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 55:</strong> Reviewing the Application Load Balancer's networking, security, and listener configuration before deployment.</sub></p>
 
 I created the load balancer and verified `Active`, its DNS name `SY-ELB-ALB-113995947.us-east-1.elb.amazonaws.com`, and the HTTP listener. The resource map showed both default-group targets healthy. The A and B specific groups remained unassociated until their rules were added.
 
-<table><tr><td align="center"><a href="images/screenshot-56.png"><img src="images/screenshot-56.png" alt="Screenshot 56: ALB successfully created and active with default listener." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-56.png"><img src="images/screenshot-56.png" alt="Screenshot 56: Verifying successful Application Load Balancer deployment and availability of its HTTP listener." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 56:</strong> ALB successfully created and active with default listener.</sub></p>
+<p><sub><strong>Screenshot 56:</strong> Verifying successful Application Load Balancer deployment and availability of its HTTP listener.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-57.png"><img src="images/screenshot-57.png" alt="Screenshot 57: ALB resource map with two healthy default targets." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-57.png"><img src="images/screenshot-57.png" alt="Screenshot 57: Verifying the application traffic flow from the ALB listener to both healthy EC2 backend instances." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 57:</strong> ALB resource map with two healthy default targets.</sub></p>
+<p><sub><strong>Screenshot 57:</strong> Verifying the application traffic flow from the ALB listener to both healthy EC2 backend instances.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-58.png"><img src="images/screenshot-58.png" alt="Screenshot 58: Only default target group associated at this stage." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-58.png"><img src="images/screenshot-58.png" alt="Screenshot 58: Confirming that the default target group is associated with the ALB before implementing the dedicated path-based routing rules." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 58:</strong> Only default target group associated at this stage.</sub></p>
+<p><sub><strong>Screenshot 58:</strong> Confirming that the default target group is associated with the ALB before implementing the dedicated path-based routing rules.</sub></p>
 
 I opened the root URL in two browser windows and observed both backend pages through the same ALB hostname. Default routing was verified before adding path-specific rules.
 
-<table><tr><td align="center"><a href="images/screenshot-59.png"><img src="images/screenshot-59.png" alt="Screenshot 59: ALB root endpoint serving both A and B." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-59.png"><img src="images/screenshot-59.png" alt="Screenshot 59: Verifying that the shared ALB application endpoint successfully distributes HTTP requests to both backend web servers." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 59:</strong> ALB root endpoint serving both A and B.</sub></p>
+<p><sub><strong>Screenshot 59:</strong> Verifying that the shared ALB application endpoint successfully distributes HTTP requests to both backend web servers.</sub></p>
 
 ## 08 ALB Path-Based Routing, Failure and Recovery
 
@@ -649,79 +697,83 @@ I selected the HTTP:80 listener, opened **Manage rules → Add rule**, and creat
 
 ALB evaluates lower priority numbers first; the default rule is always last. `/server-a/` matches the configured rule; `/server-a` without the trailing slash is a different path and is not included by this pattern.
 
-<table><tr><td align="center"><a href="images/screenshot-60.png"><img src="images/screenshot-60.png" alt="Screenshot 60: Listeners and rules menu showing Add rule." width="900"></a></td></tr></table>
+Path conditions allow one application endpoint to serve multiple logical components, a useful pattern for microservices and other independently routed applications. Priorities 10 and 20 establish a clear evaluation order and leave gaps for future rules. Since the backend directories already matched the incoming request paths, URL rewriting was unnecessary.
 
-<p><sub><strong>Screenshot 60:</strong> Listeners and rules menu showing Add rule.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-60.png"><img src="images/screenshot-60.png" alt="Screenshot 60: Accessing the HTTP listener&#x27;s routing configuration to introduce application path-based forwarding rules." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-61.png"><img src="images/screenshot-61.png" alt="Screenshot 61: Server A rule review: priority 10 and /server-a/*." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 60:</strong> Accessing the HTTP listener's routing configuration to introduce application path-based forwarding rules.</sub></p>
 
-<p><sub><strong>Screenshot 61:</strong> Server A rule review: priority 10 and /server-a/*.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-61.png"><img src="images/screenshot-61.png" alt="Screenshot 61: Configuring a path-based listener rule to forward requests matching /server-a/* to the dedicated Server A target group." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-62.png"><img src="images/screenshot-62.png" alt="Screenshot 62: Server A rule and default rule visible in listener inventory." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 61:</strong> Configuring a path-based listener rule to forward requests matching <code>/server-a/*</code> to the dedicated Server A target group.</sub></p>
 
-<p><sub><strong>Screenshot 62:</strong> Server A rule and default rule visible in listener inventory.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-62.png"><img src="images/screenshot-62.png" alt="Screenshot 62: Verifying that the Server A routing rule has been established alongside the existing default forwarding action." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-63.png"><img src="images/screenshot-63.png" alt="Screenshot 63: Server B rule review: priority 20 and /server-b/*." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 62:</strong> Verifying that the Server A routing rule has been established alongside the existing default forwarding action.</sub></p>
 
-<p><sub><strong>Screenshot 63:</strong> Server B rule review: priority 20 and /server-b/*.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-63.png"><img src="images/screenshot-63.png" alt="Screenshot 63: Configuring a second path-based listener rule to forward requests matching /server-b/* to the dedicated Server B target group." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-64.png"><img src="images/screenshot-64.png" alt="Screenshot 64: All three ALB listener rules with target groups." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 63:</strong> Configuring a second path-based listener rule to forward requests matching <code>/server-b/*</code> to the dedicated Server B target group.</sub></p>
 
-<p><sub><strong>Screenshot 64:</strong> All three ALB listener rules with target groups.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-64.png"><img src="images/screenshot-64.png" alt="Screenshot 64: Verifying the complete listener rule configuration, including both application paths and the default routing action." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 64:</strong> Verifying the complete listener rule configuration, including both application paths and the default routing action.</sub></p>
 
 I verified the resource map showed three associated target groups and two unique EC2 targets, each healthy in two groups. I opened the two path-specific URLs and confirmed the correct orange and blue pages.
 
-<table><tr><td align="center"><a href="images/screenshot-65.png"><img src="images/screenshot-65.png" alt="Screenshot 65: ALB resource map with both targets healthy in two groups each." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-65.png"><img src="images/screenshot-65.png" alt="Screenshot 65: Verifying that both backend instances are healthy in their respective dedicated target groups and the shared default group." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 65:</strong> ALB resource map with both targets healthy in two groups each.</sub></p>
+<p><sub><strong>Screenshot 65:</strong> Verifying that both backend instances are healthy in their respective dedicated target groups and the shared default group.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-66.png"><img src="images/screenshot-66.png" alt="Screenshot 66: Browser verification of /server-a/ and /server-b/." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-66.png"><img src="images/screenshot-66.png" alt="Screenshot 66: Testing both application paths through the same ALB endpoint and confirming correct path-based forwarding to the intended web servers." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 66:</strong> Browser verification of /server-a/ and /server-b/.</sub></p>
+<p><sub><strong>Screenshot 66:</strong> Testing both application paths through the same ALB endpoint and confirming correct path-based forwarding to the intended web servers.</sub></p>
 
 ### 8.2 Failure isolation: Server A
 
 I stopped Apache on A while keeping B active. The A-specific URL returned `502 Bad Gateway`; the B-specific URL still served B. The resource map showed A unhealthy in both A and All groups while B remained healthy. The root URL continued to serve B through the default group.
 
-<table><tr><td align="center"><a href="images/screenshot-67.png"><img src="images/screenshot-67.png" alt="Screenshot 67: Server A Apache inactive; A path returns 502 while B path works." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-67.png"><img src="images/screenshot-67.png" alt="Screenshot 67: Simulating a Server A application failure and verifying that its dedicated route fails while the independent Server B route remains available." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 67:</strong> Server A Apache inactive; A path returns 502 while B path works.</sub></p>
+<p><sub><strong>Screenshot 67:</strong> Simulating a Server A application failure and verifying that its dedicated route fails while the independent Server B route remains available.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-68.png"><img src="images/screenshot-68.png" alt="Screenshot 68: Resource map showing A unhealthy in both registered groups." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-68.png"><img src="images/screenshot-68.png" alt="Screenshot 68: Verifying that the Server A application failure is reflected in both target groups where the instance is registered." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 68:</strong> Resource map showing A unhealthy in both registered groups.</sub></p>
+<p><sub><strong>Screenshot 68:</strong> Verifying that the Server A application failure is reflected in both target groups where the instance is registered.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-69.png"><img src="images/screenshot-69.png" alt="Screenshot 69: Default ALB root path serves B during A failure." width="848"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-69.png"><img src="images/screenshot-69.png" alt="Screenshot 69: Confirming that the shared default application route remains available through the healthy Server B target during the Server A failure." width="848"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 69:</strong> Default ALB root path serves B during A failure.</sub></p>
+<p><sub><strong>Screenshot 69:</strong> Confirming that the shared default application route remains available through the healthy Server B target during the Server A failure.</sub></p>
 
 ### 8.3 Failure isolation: Server B
 
 I restored A and stopped Apache on B. The B-specific URL returned 502 while A-specific and default root traffic served A. The resource map identified B as unhealthy in its two target groups.
 
-<table><tr><td align="center"><a href="images/screenshot-70.png"><img src="images/screenshot-70.png" alt="Screenshot 70: Server B Apache inactive; B path returns 502 while A path works." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-70.png"><img src="images/screenshot-70.png" alt="Screenshot 70: Reversing the application failure scenario to verify that the Server A route remains available while the Server B route returns an HTTP 502 error." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 70:</strong> Server B Apache inactive; B path returns 502 while A path works.</sub></p>
+<p><sub><strong>Screenshot 70:</strong> Reversing the application failure scenario to verify that the Server A route remains available while the Server B route returns an HTTP 502 error.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-71.png"><img src="images/screenshot-71.png" alt="Screenshot 71: Default ALB root path serves A during B failure." width="848"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-71.png"><img src="images/screenshot-71.png" alt="Screenshot 71: Verifying continued availability of the default application endpoint through Server A during the Server B failure." width="848"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 71:</strong> Default ALB root path serves A during B failure.</sub></p>
+<p><sub><strong>Screenshot 71:</strong> Verifying continued availability of the default application endpoint through Server A during the Server B failure.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-72.png"><img src="images/screenshot-72.png" alt="Screenshot 72: Resource map showing B unhealthy in both registered groups." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-72.png"><img src="images/screenshot-72.png" alt="Screenshot 72: Confirming that the Server B service failure affects its health status in both associated target groups." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 72:</strong> Resource map showing B unhealthy in both registered groups.</sub></p>
+<p><sub><strong>Screenshot 72:</strong> Confirming that the Server B service failure affects its health status in both associated target groups.</sub></p>
 
 ### 8.4 Recovery and architectural implications
 
 I restarted Apache on B and confirmed both services active, both dedicated URLs working, and all target registrations healthy. A and B each appeared in two healthy groups.
 
-<table><tr><td align="center"><a href="images/screenshot-73.png"><img src="images/screenshot-73.png" alt="Screenshot 73: Both Apache services restored and dedicated paths working." width="900"></a></td></tr></table>
+Path-based routing isolates forwarding decisions but does not by itself provide redundancy. The dedicated groups each had a single target, so a failed application could make its route unavailable even while other routes remained accessible. Production designs should provide multiple interchangeable healthy targets for independently important application routes.
 
-<p><sub><strong>Screenshot 73:</strong> Both Apache services restored and dedicated paths working.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-73.png"><img src="images/screenshot-73.png" alt="Screenshot 73: Restoring both application services and verifying successful recovery of the dedicated application routes." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-74.png"><img src="images/screenshot-74.png" alt="Screenshot 74: All ALB target registrations healthy after recovery." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 73:</strong> Restoring both application services and verifying successful recovery of the dedicated application routes.</sub></p>
 
-<p><sub><strong>Screenshot 74:</strong> All ALB target registrations healthy after recovery.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-74.png"><img src="images/screenshot-74.png" alt="Screenshot 74: Confirming that all ALB target registrations have returned to a healthy state following application recovery." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 74:</strong> Confirming that all ALB target registrations have returned to a healthy state following application recovery.</sub></p>
 
 | Failure scenario | `/server-a/` | `/server-b/` | Default `/` |
 |---|---|---|---|
@@ -746,13 +798,13 @@ The 502 errors were consistent with ALB attempting to connect to the unavailable
 
 I opened the load balancer inventory, selected the ALB, chose Actions → Delete, and entered `confirm`. The subsequent target group screen showed all three groups disassociated. I selected them for deletion before moving to the NLB phase. The screenshot captures the delete action rather than a final empty target group list.
 
-<table><tr><td align="center"><a href="images/screenshot-75.png"><img src="images/screenshot-75.png" alt="Screenshot 75: ALB delete confirmation dialog." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-75.png"><img src="images/screenshot-75.png" alt="Screenshot 75: Removing the Application Load Balancer after completing the application-layer routing and resilience exercises." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 75:</strong> ALB delete confirmation dialog.</sub></p>
+<p><sub><strong>Screenshot 75:</strong> Removing the Application Load Balancer after completing the application-layer routing and resilience exercises.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-76.png"><img src="images/screenshot-76.png" alt="Screenshot 76: Three disassociated ALB groups selected for deletion." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-76.png"><img src="images/screenshot-76.png" alt="Screenshot 76: Preparing the unused ALB target groups for deletion before transitioning to the Network Load Balancer implementation." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 76:</strong> Three disassociated ALB groups selected for deletion.</sub></p>
+<p><sub><strong>Screenshot 76:</strong> Preparing the unused ALB target groups for deletion before transitioning to the Network Load Balancer implementation.</sub></p>
 
 ## 09 Preparing and Creating the Network Load Balancer
 
@@ -767,21 +819,31 @@ I initially created a target group named `SY-NLB-TG-All` using HTTP:80, which wa
 | Forwarding protocol / port | TCP:80 |
 | IP type | IPv4 |
 | Targets | A and B |
-| Health check protocol / path | HTTP `/index.html` |
+| Health check protocol / path | HTTP `//index.html` (review screen; see clarification below) |
 | Health port | Traffic port (80) |
 | Timeout / interval | 2 s / 5 s |
 | Healthy / unhealthy thresholds | 2 / 2 |
 | Success codes | `200-399` |
 
-The TCP target group forwards transport connections, but the independent HTTP health check verifies that Apache actually responds at the configured path. I confirmed successful creation and two registered targets. `Unused` was expected before association.
+The TCP target group forwards transport connections to Apache on port 80 without inspecting HTTP paths. The forwarding protocol and health-check protocol are independent: an HTTP health check evaluates application responsiveness instead of only testing whether a TCP connection can be established. I confirmed successful creation and two registered targets. `Unused` was expected before association.
 
-<table><tr><td align="center"><a href="images/screenshot-77.png"><img src="images/screenshot-77.png" alt="Screenshot 77: Corrected NLB group review: TCP:80 with HTTP health checks." width="900"></a></td></tr></table>
+| Configuration | Technical rationale |
+|---|---|
+| TCP:80 | Matches the application's listening port while retaining Layer 4 forwarding. |
+| HTTP health check on the traffic port | Evaluates the application using the same port as client traffic. |
+| Success codes `200-399` | Accepts successful and redirect responses, a broader range than the ALB phase's `200` criterion. |
+| Short interval and thresholds | Makes controlled failures and recoveries observable; NLB distributed health checks need not follow a simple elapsed-time formula. |
 
-<p><sub><strong>Screenshot 77:</strong> Corrected NLB group review: TCP:80 with HTTP health checks.</sub></p>
+> [!NOTE]
+> Screenshot 77 shows a double leading slash (`//index.html`) in the health-check path. Later health checks succeeded, but the conventional path for the existing Apache page is `/index.html`. The evidence does not establish whether the setting was subsequently corrected.
 
-<table><tr><td align="center"><a href="images/screenshot-78.png"><img src="images/screenshot-78.png" alt="Screenshot 78: NLB target group successfully created with both instances registered." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-77.png"><img src="images/screenshot-77.png" alt="Screenshot 77: Correcting the target group configuration to support Layer 4 TCP forwarding while retaining application-level HTTP health checks." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 78:</strong> NLB target group successfully created with both instances registered.</sub></p>
+<p><sub><strong>Screenshot 77:</strong> Correcting the target group configuration to support Layer 4 TCP forwarding while retaining application-level HTTP health checks.</sub></p>
+
+<table><tr><td align="center"><a href="images/screenshot-78.png"><img src="images/screenshot-78.png" alt="Screenshot 78: Verifying successful creation of the TCP target group and registration of both EC2 web servers." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 78:</strong> Verifying successful creation of the TCP target group and registration of both EC2 web servers.</sub></p>
 
 ### 9.2 Creating the Network Load Balancer
 
@@ -799,27 +861,29 @@ I chose **Network Load Balancer** and created `SY-ELB-NLB` with internet-facing 
 
 The creation screen also displayed an mTLS feature notification. No TLS or mTLS listener was implemented; the listener remained TCP:80.
 
-<table><tr><td align="center"><a href="images/screenshot-79.png"><img src="images/screenshot-79.png" alt="Screenshot 79: Network Load Balancer creation overview and flow routing." width="900"></a></td></tr></table>
+Deploying the NLB in two Availability Zones supplied independently addressable zonal endpoints for comparing target selection and DNS behavior. AWS-assigned public IPv4 addresses were sufficient; customer-managed Elastic IPs were unnecessary for this exercise. With cross-zone balancing initially disabled, the baseline test could isolate local-zone backend selection.
 
-<p><sub><strong>Screenshot 79:</strong> Network Load Balancer creation overview and flow routing.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-79.png"><img src="images/screenshot-79.png" alt="Screenshot 79: Reviewing the Network Load Balancer architecture and its transport-layer connection forwarding model." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-80.png"><img src="images/screenshot-80.png" alt="Screenshot 80: NLB final review: internet-facing IPv4, two AZs and TCP:80." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 79:</strong> Reviewing the Network Load Balancer architecture and its transport-layer connection forwarding model.</sub></p>
 
-<p><sub><strong>Screenshot 80:</strong> NLB final review: internet-facing IPv4, two AZs and TCP:80.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-80.png"><img src="images/screenshot-80.png" alt="Screenshot 80: Reviewing the internet-facing Network Load Balancer configuration, multi-AZ network placement, and TCP listener before deployment." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-81.png"><img src="images/screenshot-81.png" alt="Screenshot 81: NLB created; provisioning and listener forwarding to TCP group." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 80:</strong> Reviewing the internet-facing Network Load Balancer configuration, multi-AZ network placement, and TCP listener before deployment.</sub></p>
 
-<p><sub><strong>Screenshot 81:</strong> NLB created; provisioning and listener forwarding to TCP group.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-81.png"><img src="images/screenshot-81.png" alt="Screenshot 81: Verifying Network Load Balancer creation and the association between its TCP listener and backend target group." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 81:</strong> Verifying Network Load Balancer creation and the association between its TCP listener and backend target group.</sub></p>
 
 The NLB transitioned from Provisioning to Active. Its initial resource map showed pending health checks; the network mapping confirmed the two AZs and AWS-assigned IPv4 addresses. Active load balancer status is distinct from healthy targets.
 
-<table><tr><td align="center"><a href="images/screenshot-82.png"><img src="images/screenshot-82.png" alt="Screenshot 82: NLB active; initial target health checks in progress." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-82.png"><img src="images/screenshot-82.png" alt="Screenshot 82: Monitoring the initial backend health checks after the Network Load Balancer becomes active." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 82:</strong> NLB active; initial target health checks in progress.</sub></p>
+<p><sub><strong>Screenshot 82:</strong> Monitoring the initial backend health checks after the Network Load Balancer becomes active.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-83.png"><img src="images/screenshot-83.png" alt="Screenshot 83: Network mapping with AWS-assigned IPv4 addresses in both AZs." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-83.png"><img src="images/screenshot-83.png" alt="Screenshot 83: Verifying the independently assigned NLB IPv4 addresses for each Availability Zone before testing zonal routing behavior." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 83:</strong> Network mapping with AWS-assigned IPv4 addresses in both AZs.</sub></p>
+<p><sub><strong>Screenshot 83:</strong> Verifying the independently assigned NLB IPv4 addresses for each Availability Zone before testing zonal routing behavior.</sub></p>
 
 ## 10 NLB Zonal Routing and DNS Failover
 
@@ -840,31 +904,33 @@ nslookup us-east-1b.SY-ELB-NLB-e1acf96b8d9d64c8.elb.us-east-1.amazonaws.com
 
 The regional name returned both addresses. Each zonal lookup returned the corresponding single address. These NLB addresses were distinct from the EC2 public IPv4 addresses.
 
-<table><tr><td align="center"><a href="images/screenshot-84.png"><img src="images/screenshot-84.png" alt="Screenshot 84: Regional and zonal DNS lookups showing two NLB IP addresses." width="900"></a></td></tr></table>
+The regional hostname supplies a common entry point, whereas zonal names identify individual NLB nodes. Testing each resolved IPv4 address directly removes DNS endpoint selection from the individual browser tests, allowing comparison of each node's backend selection behavior.
 
-<p><sub><strong>Screenshot 84:</strong> Regional and zonal DNS lookups showing two NLB IP addresses.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-84.png"><img src="images/screenshot-84.png" alt="Screenshot 84: Resolving the regional and Availability Zone-specific NLB DNS names to identify the independently addressable zonal load balancer endpoints." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 84:</strong> Resolving the regional and Availability Zone-specific NLB DNS names to identify the independently addressable zonal load balancer endpoints.</sub></p>
 
 I opened both NLB public addresses in separate browser windows. With cross-zone off, the A-zone IP displayed the orange A page and the B-zone IP displayed the blue B page. The resource map showed two healthy targets and the Attributes tab confirmed cross-zone load balancing Off.
 
-<table><tr><td align="center"><a href="images/screenshot-85.png"><img src="images/screenshot-85.png" alt="Screenshot 85: Direct zonal IP browser test returns local Server A and Server B." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-85.png"><img src="images/screenshot-85.png" alt="Screenshot 85: Establishing the baseline zonal routing behavior by verifying that each NLB endpoint forwards requests to its local Availability Zone&#x27;s backend server." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 85:</strong> Direct zonal IP browser test returns local Server A and Server B.</sub></p>
+<p><sub><strong>Screenshot 85:</strong> Establishing the baseline zonal routing behavior by verifying that each NLB endpoint forwards requests to its local Availability Zone's backend server.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-86.png"><img src="images/screenshot-86.png" alt="Screenshot 86: NLB resource map with two healthy targets." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-86.png"><img src="images/screenshot-86.png" alt="Screenshot 86: Verifying that both EC2 application targets are healthy before introducing a controlled service failure." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 86:</strong> NLB resource map with two healthy targets.</sub></p>
+<p><sub><strong>Screenshot 86:</strong> Verifying that both EC2 application targets are healthy before introducing a controlled service failure.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-87.png"><img src="images/screenshot-87.png" alt="Screenshot 87: NLB cross-zone load balancing initially off." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-87.png"><img src="images/screenshot-87.png" alt="Screenshot 87: Confirming that cross-zone load balancing is disabled so each NLB node initially selects targets within its own Availability Zone." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 87:</strong> NLB cross-zone load balancing initially off.</sub></p>
+<p><sub><strong>Screenshot 87:</strong> Confirming that cross-zone load balancing is disabled so each NLB node initially selects targets within its own Availability Zone.</sub></p>
 
 ### 10.2 Zonal service failure with cross-zone disabled
 
 I stopped Apache on A, confirmed it was inactive and B active, and tested the two node IPs again. Direct access to `184.198.228.150` returned `ERR_CONNECTION_RESET`, whereas `100.31.35.25` continued to display B. A TCP reset is a transport-level failure rather than an HTTP 502/503 response from NLB.
 
-<table><tr><td align="center"><a href="images/screenshot-88.png"><img src="images/screenshot-88.png" alt="Screenshot 88: A service stopped: A zonal IP reset while B zonal IP works." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-88.png"><img src="images/screenshot-88.png" alt="Screenshot 88: Simulating a zonal backend application failure and observing a connection reset through the affected NLB endpoint while the other zone remains operational." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 88:</strong> A service stopped: A zonal IP reset while B zonal IP works.</sub></p>
+<p><sub><strong>Screenshot 88:</strong> Simulating a zonal backend application failure and observing a connection reset through the affected NLB endpoint while the other zone remains operational.</sub></p>
 
 I flushed the Windows DNS resolver cache and queried the regional NLB name again:
 
@@ -875,13 +941,22 @@ nslookup SY-ELB-NLB-e1acf96b8d9d64c8.elb.us-east-1.amazonaws.com
 
 The result contained only `100.31.35.25`. The resource map showed A unhealthy and B healthy. This was consistent with NLB DNS failover removing an unhealthy zonal address when cross-zone routing was disabled. DNS clients using the regional hostname could resolve the remaining address; a client hard-coded to the removed IP could not benefit from that DNS change. Resolver caching and TTL mean transitions need not be instantaneous.
 
-<table><tr><td align="center"><a href="images/screenshot-89.png"><img src="images/screenshot-89.png" alt="Screenshot 89: DNS lookup returns only B IP after A failure." width="775"></a></td></tr></table>
+| Mechanism | Purpose |
+|---|---|
+| Target health checks | Determine whether the application targets are healthy. |
+| Zonal target selection | Determines which targets are eligible for a particular NLB node. |
+| DNS failover | Removes an affected zonal address from regional DNS answers when applicable health requirements are not met. |
+| Client DNS caching | Influences when a client obtains updated addresses. |
 
-<p><sub><strong>Screenshot 89:</strong> DNS lookup returns only B IP after A failure.</sub></p>
+Flushing the Windows DNS cache reduced the influence of locally cached answers; it did not force upstream resolvers to refresh their caches.
 
-<table><tr><td align="center"><a href="images/screenshot-90.png"><img src="images/screenshot-90.png" alt="Screenshot 90: Resource map confirms A unhealthy and B healthy." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-89.png"><img src="images/screenshot-89.png" alt="Screenshot 89: Verifying NLB DNS failover by confirming that the affected zonal IPv4 address is removed from the regional DNS response." width="775"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 90:</strong> Resource map confirms A unhealthy and B healthy.</sub></p>
+<p><sub><strong>Screenshot 89:</strong> Verifying NLB DNS failover by confirming that the affected zonal IPv4 address is removed from the regional DNS response.</sub></p>
+
+<table><tr><td align="center"><a href="images/screenshot-90.png"><img src="images/screenshot-90.png" alt="Screenshot 90: Correlating the observed connection failure and DNS failover with the unhealthy application target in Availability Zone A." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 90:</strong> Correlating the observed connection failure and DNS failover with the unhealthy application target in Availability Zone A.</sub></p>
 
 > [!IMPORTANT]
 > **SAA-C03 EXAM CONNECTION**
@@ -894,45 +969,58 @@ The result contained only `100.31.35.25`. The resource map showed A unhealthy an
 
 While A remained unhealthy, I opened **Attributes → Edit** and selected **Enable cross-zone load balancing**. I retained the default `Any Availability Zone` client routing policy and left ARC zonal shift disabled. The saved Attributes view confirmed On. The target group can override the load balancer setting, but the observed traffic confirmed cross-zone routing was effective in this exercise.
 
-<table><tr><td align="center"><a href="images/screenshot-91.png"><img src="images/screenshot-91.png" alt="Screenshot 91: Cross-zone load balancing enabled in NLB attributes." width="900"></a></td></tr></table>
+NLB client DNS routing and backend target selection are distinct mechanisms. Retaining the default client routing policy while enabling cross-zone balancing isolates the change in backend selection.
 
-<p><sub><strong>Screenshot 91:</strong> Cross-zone load balancing enabled in NLB attributes.</sub></p>
+| Attribute | Technical purpose |
+|---|---|
+| Client routing policy: Any Availability Zone | Retains the default DNS routing behavior without preferring a client's local Availability Zone when using Route 53 Resolver. |
+| Cross-zone load balancing: Enabled | Allows nodes to select eligible healthy targets across enabled Availability Zones. |
+| ARC zonal shift: Disabled | Keeps manually initiated zonal traffic evacuation outside the scope of this exercise. |
+| Deletion protection: Disabled | Permits removal of temporary resources without first disabling protection; production deployments should assess the need for this safeguard. |
 
-<table><tr><td align="center"><a href="images/screenshot-92.png"><img src="images/screenshot-92.png" alt="Screenshot 92: Saved NLB cross-zone load balancing On." width="900"></a></td></tr></table>
+Availability Zone affinity concerns client-to-NLB DNS routing; cross-zone load balancing concerns NLB-to-target routing.
 
-<p><sub><strong>Screenshot 92:</strong> Saved NLB cross-zone load balancing On.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-91.png"><img src="images/screenshot-91.png" alt="Screenshot 91: Enabling cross-zone load balancing so NLB nodes can forward connections to healthy backend targets in other enabled Availability Zones." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 91:</strong> Enabling cross-zone load balancing so NLB nodes can forward connections to healthy backend targets in other enabled Availability Zones.</sub></p>
+
+<table><tr><td align="center"><a href="images/screenshot-92.png"><img src="images/screenshot-92.png" alt="Screenshot 92: Verifying that cross-zone load balancing has been successfully enabled before repeating the application failure tests." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 92:</strong> Verifying that cross-zone load balancing has been successfully enabled before repeating the application failure tests.</sub></p>
 
 ### 11.2 Failure tests after enabling cross-zone routing
 
 With Apache on A still inactive and B active, both NLB IP addresses now returned Web Server B. This demonstrated that the A-zone node could forward new connections to the healthy B target in a different AZ.
 
-<table><tr><td align="center"><a href="images/screenshot-93.png"><img src="images/screenshot-93.png" alt="Screenshot 93: A inactive; both NLB IPs now return Server B." width="900"></a></td></tr></table>
+Repeating the same application failure scenarios after enabling cross-zone load balancing provided a direct comparison with the baseline. Cross-zone routing did not restart Apache, repair the failed backend or alter its health status. It expanded the pool of healthy targets available to each node, maintaining service accessibility without application recovery.
 
-<p><sub><strong>Screenshot 93:</strong> A inactive; both NLB IPs now return Server B.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-93.png"><img src="images/screenshot-93.png" alt="Screenshot 93: Demonstrating cross-zone failure recovery by verifying that both NLB endpoints can reach the healthy Server B application while Server A remains unavailable." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 93:</strong> Demonstrating cross-zone failure recovery by verifying that both NLB endpoints can reach the healthy Server B application while Server A remains unavailable.</sub></p>
 
 I flushed DNS and queried the regional hostname again. Both NLB IPs were returned even though the resource map continued to show A unhealthy and B healthy. The healthy backend pool was available across the enabled zones.
 
-<table><tr><td align="center"><a href="images/screenshot-94.png"><img src="images/screenshot-94.png" alt="Screenshot 94: DNS lookup returns both IPs with cross-zone enabled." width="785"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-94.png"><img src="images/screenshot-94.png" alt="Screenshot 94: Verifying that both zonal NLB addresses are returned in the regional DNS response after cross-zone routing becomes effective." width="785"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 94:</strong> DNS lookup returns both IPs with cross-zone enabled.</sub></p>
+<p><sub><strong>Screenshot 94:</strong> Verifying that both zonal NLB addresses are returned in the regional DNS response after cross-zone routing becomes effective.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-95.png"><img src="images/screenshot-95.png" alt="Screenshot 95: Resource map confirms A unhealthy while B remains healthy." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-95.png"><img src="images/screenshot-95.png" alt="Screenshot 95: Confirming that cross-zone routing maintains application accessibility without changing the failed backend&#x27;s unhealthy status." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 95:</strong> Resource map confirms A unhealthy while B remains healthy.</sub></p>
+<p><sub><strong>Screenshot 95:</strong> Confirming that cross-zone routing maintains application accessibility without changing the failed backend's unhealthy status.</sub></p>
 
 I reversed the failure: started Apache on A and stopped it on B. Both NLB IPs returned the orange A page. The resource map confirmed A healthy and B unhealthy; DNS still returned both zonal addresses.
 
-<table><tr><td align="center"><a href="images/screenshot-96.png"><img src="images/screenshot-96.png" alt="Screenshot 96: B inactive; both NLB IPs now return Server A." width="900"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-96.png"><img src="images/screenshot-96.png" alt="Screenshot 96: Reversing the application failure scenario and verifying that both NLB endpoints can forward connections to the healthy Server A backend." width="900"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 96:</strong> B inactive; both NLB IPs now return Server A.</sub></p>
+<p><sub><strong>Screenshot 96:</strong> Reversing the application failure scenario and verifying that both NLB endpoints can forward connections to the healthy Server A backend.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-97.png"><img src="images/screenshot-97.png" alt="Screenshot 97: Resource map confirms A healthy and B unhealthy." width="898"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-97.png"><img src="images/screenshot-97.png" alt="Screenshot 97: Verifying the reversed backend health conditions while cross-zone routing maintains application availability." width="898"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 97:</strong> Resource map confirms A healthy and B unhealthy.</sub></p>
+<p><sub><strong>Screenshot 97:</strong> Verifying the reversed backend health conditions while cross-zone routing maintains application availability.</sub></p>
 
-<table><tr><td align="center"><a href="images/screenshot-98.png"><img src="images/screenshot-98.png" alt="Screenshot 98: DNS lookup continues returning both NLB IPs." width="781"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-98.png"><img src="images/screenshot-98.png" alt="Screenshot 98: Confirming that both zonal NLB addresses remain present in the regional DNS response during the reversed backend failure scenario." width="781"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 98:</strong> DNS lookup continues returning both NLB IPs.</sub></p>
+<p><sub><strong>Screenshot 98:</strong> Confirming that both zonal NLB addresses remain present in the regional DNS response during the reversed backend failure scenario.</sub></p>
 
 | Cross-zone | A Apache | B Apache | A-zone IP | B-zone IP | Regional DNS observation |
 |---|---|---|---|---|---|
@@ -972,27 +1060,38 @@ I counted all 40 returned server labels from the captured output. No request lin
 
 The overall sample happened to be evenly split, although individual nodes were not. NLB uses a flow hash for TCP target selection based on connection attributes, including source/destination addresses and ports, protocol and TCP sequence number. A TCP connection remains associated with the selected target while established. Browser connection reuse can therefore produce repeated results. No strict alternation or guaranteed 50/50 distribution was expected.
 
-<table><tr><td align="center"><a href="images/screenshot-99.png"><img src="images/screenshot-99.png" alt="Screenshot 99: Forty independent curl requests with both targets represented at each IP." width="593"></a></td></tr></table>
+<table><tr><td align="center"><a href="images/screenshot-99.png"><img src="images/screenshot-99.png" alt="Screenshot 99: Performing a quantitative cross-zone connection distribution test using 40 independent HTTP requests to verify that both NLB endpoints can reach either healthy backend." width="593"></a></td></tr></table>
 
-<p><sub><strong>Screenshot 99:</strong> Forty independent curl requests with both targets represented at each IP.</sub></p>
+<p><sub><strong>Screenshot 99:</strong> Performing a quantitative cross-zone connection distribution test using 40 independent HTTP requests to verify that both NLB endpoints can reach either healthy backend.</sub></p>
 
 I then verified both Apache services were active and captured the browser results. Across repeated visits the two node IPs returned A/B, B/B, B/A and A/A combinations, providing visual evidence that either healthy backend could be selected through either zonal IP.
 
-<table><tr><td align="center"><a href="images/screenshot-100.png"><img src="images/screenshot-100.png" alt="Screenshot 100: Both Apache services active; A and B returned via their respective zonal IPs." width="900"></a></td></tr></table>
+The four browser checkpoints illustrate normal cross-zone target selection while both applications were active:
 
-<p><sub><strong>Screenshot 100:</strong> Both Apache services active; A and B returned via their respective zonal IPs.</sub></p>
+| Screenshot | AZ A endpoint | AZ B endpoint | Observation |
+|---|---|---|---|
+| 100 | Server A | Server B | Both nodes select local backends. |
+| 101 | Server B | Server B | Both nodes select Server B. |
+| 102 | Server B | Server A | Both nodes select backends in the opposite zone. |
+| 103 | Server A | Server A | Both nodes select Server A. |
 
-<table><tr><td align="center"><a href="images/screenshot-101.png"><img src="images/screenshot-101.png" alt="Screenshot 101: Both NLB IPs return Server B while both Apache services are active." width="900"></a></td></tr></table>
+These observations show that cross-zone load balancing affects ordinary connection distribution as well as failure recovery. It is not exclusively a failover mechanism.
 
-<p><sub><strong>Screenshot 101:</strong> Both NLB IPs return Server B while both Apache services are active.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-100.png"><img src="images/screenshot-100.png" alt="Screenshot 100: Verifying normal cross-zone operation with both applications healthy and each NLB endpoint returning its local Availability Zone&#x27;s backend." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-102.png"><img src="images/screenshot-102.png" alt="Screenshot 102: Both NLB IPs return targets in the opposite Availability Zones." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 100:</strong> Verifying normal cross-zone operation with both applications healthy and each NLB endpoint returning its local Availability Zone's backend.</sub></p>
 
-<p><sub><strong>Screenshot 102:</strong> Both NLB IPs return targets in the opposite Availability Zones.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-101.png"><img src="images/screenshot-101.png" alt="Screenshot 101: Demonstrating that both NLB nodes can independently select Server B even when both backend applications are healthy." width="900"></a></td></tr></table>
 
-<table><tr><td align="center"><a href="images/screenshot-103.png"><img src="images/screenshot-103.png" alt="Screenshot 103: Both NLB IPs return Server A while both Apache services are active." width="900"></a></td></tr></table>
+<p><sub><strong>Screenshot 101:</strong> Demonstrating that both NLB nodes can independently select Server B even when both backend applications are healthy.</sub></p>
 
-<p><sub><strong>Screenshot 103:</strong> Both NLB IPs return Server A while both Apache services are active.</sub></p>
+<table><tr><td align="center"><a href="images/screenshot-102.png"><img src="images/screenshot-102.png" alt="Screenshot 102: Demonstrating simultaneous cross-zone forwarding, with each NLB endpoint selecting a backend located in the other Availability Zone." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 102:</strong> Demonstrating simultaneous cross-zone forwarding, with each NLB endpoint selecting a backend located in the other Availability Zone.</sub></p>
+
+<table><tr><td align="center"><a href="images/screenshot-103.png"><img src="images/screenshot-103.png" alt="Screenshot 103: Completing the cross-zone connection distribution exercise by verifying that both NLB endpoints can independently select Server A while both application services remain operational." width="900"></a></td></tr></table>
+
+<p><sub><strong>Screenshot 103:</strong> Completing the cross-zone connection distribution exercise by verifying that both NLB endpoints can independently select Server A while both application services remain operational.</sub></p>
 
 > [!IMPORTANT]
 > **SAA-C03 EXAM CONNECTION**
